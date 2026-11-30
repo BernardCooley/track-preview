@@ -21,7 +21,7 @@ module.exports = withSentryConfig(nextConfig, {
     project: "phoniquest",
     silent: !process.env.CI,
     authToken: process.env.SENTRY_AUTH_TOKEN,
-    widenClientFileUpload: true,
+    widenClientFileUpload: false,
     release: {
         name: process.env.VERCEL_GIT_COMMIT_SHA,
     },
