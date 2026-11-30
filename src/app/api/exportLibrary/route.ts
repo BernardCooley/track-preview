@@ -46,7 +46,7 @@ export async function POST(req: Request) {
         const exportFormat = format || "csv";
 
         const tracks: LibraryTrackRow[] = (await prisma?.$queryRaw(
-            Prisma.raw(`
+            Prisma.sql`
                 SELECT
                     t."title",
                     t."artist",
@@ -59,10 +59,10 @@ export async function POST(req: Request) {
                     r."createdAt" AS "addedAt"
                 FROM "Track" t
                 INNER JOIN "Review" r ON r."trackId" = t.id
-                WHERE r."userId" = '${userId.replace(/'/g, "''")}'
+                WHERE r."userId" = ${userId}
                   AND r."currentReviewStep" = 4
                 ORDER BY t."title" ASC
-            `)
+            `
         )) || [];
 
         if (tracks.length === 0) {

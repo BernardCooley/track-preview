@@ -134,6 +134,48 @@ describe("getLibraryStats", () => {
         }
     });
 
+    it("userId is parameterised in all queries — never in SQL string", async () => {
+        mockQueryRaw
+            .mockResolvedValueOnce([{ count: BigInt(0) }])
+            .mockResolvedValueOnce([])
+            .mockResolvedValueOnce([])
+            .mockResolvedValueOnce([])
+            .mockResolvedValueOnce([{ count: BigInt(0) }])
+            .mockResolvedValueOnce([{ count: BigInt(0) }])
+            .mockResolvedValueOnce([]);
+
+        await POST(makeRequest({ userId: "user-1" }));
+
+        for (let i = 0; i < 7; i++) {
+            const query = mockQueryRaw.mock.calls[i][0];
+            const sqlStr = query.strings.join("");
+            expect(sqlStr).not.toContain("user-1");
+            expect(query.values).toContain("user-1");
+        }
+    });
+
+    it("SQL injection via userId is parameterised away", async () => {
+        const { verifyAuth } = await import("@/lib/auth");
+        (verifyAuth as any).mockResolvedValueOnce({ uid: "'; DROP TABLE \"Review\"; --" });
+        mockQueryRaw
+            .mockResolvedValueOnce([{ count: BigInt(0) }])
+            .mockResolvedValueOnce([])
+            .mockResolvedValueOnce([])
+            .mockResolvedValueOnce([])
+            .mockResolvedValueOnce([{ count: BigInt(0) }])
+            .mockResolvedValueOnce([{ count: BigInt(0) }])
+            .mockResolvedValueOnce([]);
+
+        await POST(makeRequest({ userId: "user-1" }));
+
+        for (let i = 0; i < 7; i++) {
+            const query = mockQueryRaw.mock.calls[i][0];
+            const sqlStr = query.strings.join("");
+            expect(sqlStr).not.toContain("DROP");
+            expect(query.values).toContain("'; DROP TABLE \"Review\"; --");
+        }
+    });
+
     it("limits top artists to 10", async () => {
         mockQueryRaw
             .mockResolvedValueOnce([{ count: BigInt(0) }])

@@ -93,6 +93,64 @@ describe("getTracks", () => {
             expect(sql).toContain("LIMIT 3");
         });
 
+        it("userId is parameterised — not in SQL string", async () => {
+            mockQueryRaw.mockResolvedValue([]);
+
+            await POST(
+                makeRequest({
+                    genres: ["Techno"],
+                    startYear: 1960,
+                    endYear: 2026,
+                    userId: "user-1",
+                    reviewStep: 1,
+                })
+            );
+
+            const query = mockQueryRaw.mock.calls[0][0];
+            const sqlStr = query.strings.join("");
+            expect(sqlStr).not.toContain("user-1");
+            expect(query.values).toContain("user-1");
+        });
+
+        it("SQL injection via userId is parameterised away", async () => {
+            const { verifyAuth } = await import("@/lib/auth");
+            (verifyAuth as any).mockResolvedValueOnce({ uid: "'; DROP TABLE \"Track\"; --" });
+            mockQueryRaw.mockResolvedValue([]);
+
+            await POST(
+                makeRequest({
+                    genres: ["Techno"],
+                    startYear: 1960,
+                    endYear: 2026,
+                    userId: "user-1",
+                    reviewStep: 1,
+                })
+            );
+
+            const query = mockQueryRaw.mock.calls[0][0];
+            const sqlStr = query.strings.join("");
+            expect(sqlStr).not.toContain("DROP");
+            expect(query.values).toContain("'; DROP TABLE \"Track\"; --");
+        });
+
+        it("SQL injection via genres is parameterised away", async () => {
+            mockQueryRaw.mockResolvedValue([]);
+
+            await POST(
+                makeRequest({
+                    genres: ["Techno'; DROP TABLE \"Track\"; --"],
+                    startYear: 1960,
+                    endYear: 2026,
+                    userId: "user-1",
+                    reviewStep: 1,
+                })
+            );
+
+            const query = mockQueryRaw.mock.calls[0][0];
+            const sqlStr = query.strings.join("");
+            expect(sqlStr).not.toContain("DROP");
+        });
+
         it("non-explore queries do not include reinstatement logic", async () => {
             mockQueryRaw.mockResolvedValue([]);
 
@@ -111,7 +169,9 @@ describe("getTracks", () => {
                 : String(mockQueryRaw.mock.calls[0][0]);
 
             expect(sql).not.toContain("INTERVAL '2 years'");
-            expect(sql).toContain('"currentReviewStep" = 2');
+            expect(sql).toContain('"currentReviewStep" =');
+            const query = mockQueryRaw.mock.calls[0][0];
+            expect(query.values).toContain(2);
         });
     });
 });

@@ -12,22 +12,22 @@ export async function POST(req: Request) {
 
     const limitVal = limit ?? 50;
     const offsetVal = offset ?? 0;
-    const searchTerm = search ? search.trim().replace(/'/g, "''").toLowerCase() : null;
+    const searchTerm = search ? search.trim().toLowerCase() : null;
     const searchCondition = searchTerm
-        ? `AND (LOWER(t."title") LIKE '%${searchTerm}%' OR LOWER(t."artist") LIKE '%${searchTerm}%')`
-        : "";
+        ? Prisma.sql`AND (LOWER(t."title") LIKE ${'%' + searchTerm + '%'} OR LOWER(t."artist") LIKE ${'%' + searchTerm + '%'})`
+        : Prisma.empty;
     const statusCondition = status !== undefined && status !== null
-        ? `AND r."currentReviewStep" = ${Number(status)}`
-        : "";
+        ? Prisma.sql`AND r."currentReviewStep" = ${Number(status)}`
+        : Prisma.empty;
 
-    const query = `
+    const query = Prisma.sql`
         SELECT
             t.*,
             r."currentReviewStep",
             r."updatedAt" AS "reviewedAt"
         FROM "Review" r
         INNER JOIN "Track" t ON t.id = r."trackId"
-        WHERE r."userId" = '${userId}'
+        WHERE r."userId" = ${userId}
         ${searchCondition}
         ${statusCondition}
         ORDER BY r."updatedAt" DESC
@@ -36,7 +36,7 @@ export async function POST(req: Request) {
     `;
 
     try {
-        const tracks = (await prisma?.$queryRaw(Prisma.raw(query))) || [];
+        const tracks = (await prisma?.$queryRaw(query)) || [];
 
         return NextResponse.json(tracks, { status: 200 });
     } catch (error: any) {

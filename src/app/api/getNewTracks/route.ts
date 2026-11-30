@@ -17,21 +17,21 @@ export async function POST(req: Request) {
         );
     }
 
-    const genreCondition = `AND genre IN (${genres.map((g: string) => `'${g.replace(/'/g, "''")}'`).join(", ")})`;
+    const genreCondition = Prisma.sql`AND genre IN (${Prisma.join(genres)})`;
 
-    const query = `
+    const query = Prisma.sql`
         SELECT * FROM "Track"
-        WHERE "releaseDate" >= '${releasedAfter}'
+        WHERE "releaseDate" >= ${releasedAfter}
         ${genreCondition}
         AND id NOT IN (
-            SELECT "trackId" FROM "Review" WHERE "userId" = '${userId}'
+            SELECT "trackId" FROM "Review" WHERE "userId" = ${userId}
         )
         ORDER BY RANDOM() ASC
     `;
 
     try {
         const tracks: Track[] =
-            (await prisma?.$queryRaw(Prisma.raw(query))) || [];
+            (await prisma?.$queryRaw(query)) || [];
 
         return NextResponse.json(tracks, { status: 200 });
     } catch (error: any) {
