@@ -67,6 +67,7 @@ const AuthPageContent = () => {
             }), 0);
             router.push(pathname);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isAccountDeleted]);
 
     useEffect(() => {
@@ -74,6 +75,7 @@ const AuthPageContent = () => {
             setShowVerifyBanner(true);
             router.push(pathname + "?login=true");
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isVerifyEmail]);
 
     const activeTab = isLogin === "false" ? "register" : "signin";

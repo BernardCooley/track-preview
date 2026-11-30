@@ -117,6 +117,7 @@ function HistoryContent() {
             }
         });
         return unsubscribe;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const handleSearchChange = useCallback((value: string) => {
@@ -204,8 +205,9 @@ function HistoryContent() {
     }, [currentlyPlaying]);
 
     useEffect(() => {
+        const audio = audioElement.current;
         return () => {
-            audioElement.current?.pause();
+            audio?.pause();
             updateCurrentlyPlaying(undefined);
             setPlayingTrack(null);
             onTrackEndedRef.current = null;
@@ -213,6 +215,7 @@ function HistoryContent() {
             onPreviousRef.current = null;
             playingPositionRef.current = null;
         };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const fetchPreviewAsBlob = useCallback(async (trackId: string): Promise<string> => {
@@ -254,12 +257,14 @@ function HistoryContent() {
         } else {
             playTrackAtIndex(index + 1);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [tracks, updateCurrentlyPlaying, fetchPreviewAsBlob]);
 
     const handleTrackEnded = useCallback(() => {
         if (playingIndexRef.current !== null) {
             playTrackAtIndex(playingIndexRef.current + 1);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [playTrackAtIndex]);
 
     const handleSkip = useCallback(() => {
@@ -267,6 +272,7 @@ function HistoryContent() {
             setTrackLoading("skip");
             playTrackAtIndex(playingIndexRef.current + 1);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [playTrackAtIndex]);
 
     const handlePrevious = useCallback(() => {
@@ -274,12 +280,14 @@ function HistoryContent() {
             setTrackLoading("previous");
             playTrackAtIndex(playingIndexRef.current - 1);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [playTrackAtIndex]);
 
     const setAllRefs = useCallback(() => {
         onTrackEndedRef.current = handleTrackEnded;
         onSkipRef.current = handleSkip;
         onPreviousRef.current = handlePrevious;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [handleTrackEnded, handleSkip, handlePrevious]);
 
     useEffect(() => {

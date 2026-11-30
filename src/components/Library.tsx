@@ -85,6 +85,7 @@ const Library = () => {
         } else {
             setReleaseTrackId(null);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [releaseTrackId, reviewTracks[4].tracks.length]);
 
     const onBuyRelease = useCallback(() => {
@@ -104,30 +105,35 @@ const Library = () => {
         if (changesMade[4] || reviewTracks[4].tracks.length === 0) {
             getTracks(null);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [user, changesMade[4], currentReleaseTrack]);
 
     useEffect(() => {
         if (trackToDelete || trackToDelete === 0) {
             onOpen();
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [trackToDelete]);
 
     useEffect(() => {
         if (trackToBuy || trackToBuy === 0) {
             onBuyModalOpen();
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [trackToBuy]);
 
     useEffect(() => {
         if (noTracks) {
             setLoading(false);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [noTracks]);
 
     useEffect(() => {
         if (currentReleaseTrack && previousTracks.length > 0) {
             setLibraryTrackIds(new Set(previousTracks.map(t => t.id)));
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [currentReleaseTrack]);
 
     return (

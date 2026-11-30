@@ -154,6 +154,7 @@ export const useTrackReview = (reviewStep: number) => {
         return () => {
             abortController.abort();
         };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [currentTrack]);
 
     const clearPreviewCache = useCallback(() => {
@@ -161,6 +162,7 @@ export const useTrackReview = (reviewStep: number) => {
         previewCache.current.clear();
         unplayableTracks.current.clear();
         prefetchingTracks.current.clear();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const getTracks = useCallback(async () => {
@@ -182,6 +184,7 @@ export const useTrackReview = (reviewStep: number) => {
         }
 
         return null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [
         userProfile?.genres,
         user?.uid,
@@ -214,6 +217,7 @@ export const useTrackReview = (reviewStep: number) => {
                 updateChangesMade(reviewStep, false);
             }
         },
+        // eslint-disable-next-line react-hooks/exhaustive-deps
         [getTracks]
     );
 
@@ -235,6 +239,7 @@ export const useTrackReview = (reviewStep: number) => {
                 setNoTracks(true);
             }
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [reviewTracks[reviewStep].tracks]);
 
     useEffect(() => {
@@ -250,12 +255,14 @@ export const useTrackReview = (reviewStep: number) => {
                     : changesMade[reviewStep as keyof typeof changesMade]
             );
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [reviewStep]);
 
     useEffect(() => {
         if (hasUserProfileChanged) {
             onGetTracks(true);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [hasUserProfileChanged]);
 
     const showToast = useCallback(

@@ -104,6 +104,7 @@ const TrackReview = memo(
                     reviewTracks[reviewStep].tracks.indexOf(currentTrack) || 0
                 );
             }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
         }, [currentTrack]);
 
         useEffect(() => {

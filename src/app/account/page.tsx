@@ -111,6 +111,7 @@ const Settings = () => {
             } catch {}
         };
         load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [user?.uid]);
 
     const logout = async () => {

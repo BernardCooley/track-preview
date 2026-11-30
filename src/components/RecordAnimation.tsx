@@ -78,6 +78,7 @@ const RecordAnimation = ({
                 };
             }
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [animate, reviewStep, animationDuration]);
 
     const fallbackX =

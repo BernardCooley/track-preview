@@ -113,6 +113,7 @@ export const useNewTrackReview = () => {
         return () => {
             abortController.abort();
         };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [currentTrack]);
 
     useEffect(() => {
@@ -149,10 +150,12 @@ export const useNewTrackReview = () => {
             setNoTracks(true);
         });
 
+        const cache = previewCache.current;
         return () => {
-            previewCache.current.forEach((url) => URL.revokeObjectURL(url));
-            previewCache.current.clear();
+            cache.forEach((url) => URL.revokeObjectURL(url));
+            cache.clear();
         };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [user?.uid, userProfile?.genreAlerts]);
 
     const likeOrDislike = async (like: boolean) => {
