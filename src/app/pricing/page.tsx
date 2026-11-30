@@ -1,7 +1,6 @@
 import { Box, Flex, Text } from "@chakra-ui/react";
 import BackHeader from "@/components/BackHeader";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import StarIcon from "@mui/icons-material/Star";
+import { MdCheckCircle, MdStar } from "react-icons/md";
 import getStripe from "@/lib/stripe";
 import { proFeatures } from "@/config/proFeatures";
 import PricingClient from "./PricingClient";
@@ -126,7 +125,7 @@ export default async function PricingPage() {
                                 {freeFeatures.map((feature) => (
                                     <Flex key={feature} gap={2.5} alignItems="flex-start">
                                         <Flex color="brand.primary" mt="2px" flexShrink={0}>
-                                            <CheckCircleIcon style={{ fontSize: "16px" }} />
+                                            <MdCheckCircle size={16} />
                                         </Flex>
                                         <Text fontSize="sm" color="brand.textSecondary">
                                             {feature}
@@ -166,7 +165,7 @@ export default async function PricingPage() {
                                     py={0.5}
                                     gap={0.5}
                                 >
-                                    <StarIcon style={{ fontSize: "10px" }} />
+                                    <MdStar size={10} />
                                     <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                                         PRO
                                     </Text>
@@ -210,7 +209,7 @@ export default async function PricingPage() {
                                 {proFeatures.map((feature) => (
                                     <Flex key={feature.text} gap={2.5} alignItems="flex-start">
                                         <Flex color="brand.primary" mt="2px" flexShrink={0}>
-                                            <CheckCircleIcon style={{ fontSize: "16px" }} />
+                                            <MdCheckCircle size={16} />
                                         </Flex>
                                         <Text fontSize="sm" color="brand.textSecondary">
                                             {feature.text}

@@ -16,8 +16,7 @@ import {
     Text,
 } from "@chakra-ui/react";
 import { toaster } from "@/components/toaster";
-import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
-import VisibilityIcon from "@mui/icons-material/Visibility";
+import { MdVisibility, MdVisibilityOff } from "react-icons/md";
 import { LoginUser } from "../../firebase/utils";
 import { signOut } from "firebase/auth";
 import { auth } from "../../firebase/firebaseInit";
@@ -155,9 +154,9 @@ const SignIn = () => {
                                 color="brand.textMuted"
                             >
                                 {showPassword ? (
-                                    <VisibilityIcon fontSize="small" />
+                                    <MdVisibility size={20} />
                                 ) : (
-                                    <VisibilityOffIcon fontSize="small" />
+                                    <MdVisibilityOff size={20} />
                                 )}
                             </IconButton>
                         }

@@ -1,10 +1,7 @@
 import { Box, Flex, Link, Text, VStack } from "@chakra-ui/react";
 import HomeClient from "./HomeClient";
 import HomeActions from "./HomeActions";
-import HeadphonesIcon from "@mui/icons-material/Headphones";
-import ThumbUpAltIcon from "@mui/icons-material/ThumbUpAlt";
-import LibraryMusicIcon from "@mui/icons-material/LibraryMusic";
-import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import { MdHeadphones, MdThumbUpAlt, MdLibraryMusic, MdShoppingCart } from "react-icons/md";
 
 const jsonLd = {
     "@context": "https://schema.org",
@@ -24,19 +21,19 @@ const jsonLd = {
 
 const features = [
     {
-        icon: <HeadphonesIcon style={{ fontSize: "20px" }} />,
+        icon: <MdHeadphones size={20} />,
         text: "Tracks are picked completely at random — no algorithms deciding what you hear",
     },
     {
-        icon: <ThumbUpAltIcon style={{ fontSize: "20px" }} />,
+        icon: <MdThumbUpAlt size={20} />,
         text: "Like or skip each track. Your taste is the only filter",
     },
     {
-        icon: <LibraryMusicIcon style={{ fontSize: "20px" }} />,
+        icon: <MdLibraryMusic size={20} />,
         text: "Build a library of tracks you genuinely discovered yourself",
     },
     {
-        icon: <ShoppingCartIcon style={{ fontSize: "20px" }} />,
+        icon: <MdShoppingCart size={20} />,
         text: "Find purchase links to support the artists you discover",
     },
 ];

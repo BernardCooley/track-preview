@@ -14,7 +14,7 @@ import { auth } from "../../../firebase/firebaseInit";
 import BackHeader from "@/components/BackHeader";
 import { useRouter } from "next/navigation";
 import ExploreSkeleton from "@/components/skeletons/ExploreSkeleton";
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { MdKeyboardArrowDown } from "react-icons/md";
 import { useAuthContext } from "../../../Contexts/AuthContext";
 import { dismissUpgradePrompt, getUserProfile } from "@/bff/bff";
 
@@ -251,7 +251,7 @@ const AdminPage = () => {
                                         transition="transform 0.2s ease"
                                         transform={dropdownOpen ? "rotate(180deg)" : "none"}
                                     >
-                                        <KeyboardArrowDownIcon fontSize="small" />
+                                        <MdKeyboardArrowDown size={20} />
                                     </Box>
                                 </Flex>
 
@@ -356,7 +356,7 @@ const AdminPage = () => {
                                         transition="transform 0.2s ease"
                                         transform={subDropdownOpen ? "rotate(180deg)" : "none"}
                                     >
-                                        <KeyboardArrowDownIcon fontSize="small" />
+                                        <MdKeyboardArrowDown size={20} />
                                     </Box>
                                 </Flex>
 
@@ -455,7 +455,7 @@ const AdminPage = () => {
                                         transition="transform 0.2s ease"
                                         transform={dismissedDropdownOpen ? "rotate(180deg)" : "none"}
                                     >
-                                        <KeyboardArrowDownIcon fontSize="small" />
+                                        <MdKeyboardArrowDown size={20} />
                                     </Box>
                                 </Flex>
 

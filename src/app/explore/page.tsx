@@ -26,13 +26,7 @@ import AuthGuard from "@/components/AuthGuard";
 import { auth } from "../../../firebase/firebaseInit";
 import ExploreSkeleton from "@/components/skeletons/ExploreSkeleton";
 import TrackReview from "@/components/TrackReview";
-import LooksOneIcon from "@mui/icons-material/LooksOne";
-import LooksTwoIcon from "@mui/icons-material/LooksTwo";
-import Looks3Icon from "@mui/icons-material/Looks3";
-import LibraryMusicIcon from "@mui/icons-material/LibraryMusic";
-import FiberNewIcon from "@mui/icons-material/FiberNew";
-import MenuOpenIcon from "@mui/icons-material/MenuOpen";
-import StarIcon from "@mui/icons-material/Star";
+import { MdLooksOne, MdLooksTwo, MdLooks3, MdLibraryMusic, MdFiberNew, MdMenuOpen, MdStar } from "react-icons/md";
 import Link from "next/link";
 import { useSubscription } from "@/hooks/useSubscription";
 import UpgradePrompt from "@/components/UpgradePrompt";
@@ -169,11 +163,11 @@ function ExploreContent() {
     }, [currentlyPlaying]);
 
     const allTabs = [
-        { name: "Step 1", label: "Discover", icon: <LooksOneIcon style={{ fontSize: "24px" }} />, step: 1, pro: false },
-        { name: "Step 2", label: "Review", icon: <LooksTwoIcon style={{ fontSize: "24px" }} />, step: 2, pro: false },
-        { name: "Step 3", label: "Final", icon: <Looks3Icon style={{ fontSize: "24px" }} />, step: 3, pro: false },
-        { name: "Step 4", label: "Library", icon: <LibraryMusicIcon style={{ fontSize: "24px" }} />, step: 4, pro: false },
-        { name: "New", label: "New", icon: <FiberNewIcon style={{ fontSize: "24px" }} />, step: 5, pro: true },
+        { name: "Step 1", label: "Discover", icon: <MdLooksOne style={{ width: 24, height: 24 }} />, step: 1, pro: false },
+        { name: "Step 2", label: "Review", icon: <MdLooksTwo style={{ width: 24, height: 24 }} />, step: 2, pro: false },
+        { name: "Step 3", label: "Final", icon: <MdLooks3 style={{ width: 24, height: 24 }} />, step: 3, pro: false },
+        { name: "Step 4", label: "Library", icon: <MdLibraryMusic style={{ width: 24, height: 24 }} />, step: 4, pro: false },
+        { name: "New", label: "New", icon: <MdFiberNew style={{ width: 24, height: 24 }} />, step: 5, pro: true },
     ];
 
     const tabButtons = effectiveCuratedMode
@@ -234,7 +228,7 @@ function ExploreContent() {
                             py={0.5}
                             gap={0.5}
                         >
-                            <StarIcon style={{ fontSize: "10px" }} />
+                            <MdStar size={10} />
                             <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                                 PRO
                             </Text>
@@ -277,7 +271,7 @@ function ExploreContent() {
                                         right="-4px"
                                         color="brand.primary"
                                     >
-                                        <StarIcon style={{ fontSize: "10px" }} />
+                                        <MdStar size={10} />
                                     </Box>
                                 )}
                             </Box>
@@ -306,7 +300,7 @@ function ExploreContent() {
                         _hover={{ opacity: 0.8 }}
                         transition="opacity 0.2s ease"
                     >
-                        <StarIcon style={{ fontSize: "10px" }} />
+                        <MdStar size={10} />
                         <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                             UPGRADE
                         </Text>
@@ -319,7 +313,7 @@ function ExploreContent() {
                     color="brand.textSecondary"
                     size="sm"
                 >
-                    <MenuOpenIcon fontSize="small" />
+                    <MdMenuOpen style={{ width: 24, height: 24 }} />
                 </IconButton>
             </Flex>
             </Box>

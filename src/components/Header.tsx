@@ -6,8 +6,7 @@ import {
     useDisclosure,
 } from "@chakra-ui/react";
 import React, { useCallback, useEffect } from "react";
-import MenuOpenIcon from "@mui/icons-material/MenuOpen";
-import StarIcon from "@mui/icons-material/Star";
+import { MdMenuOpen, MdStar } from "react-icons/md";
 import MenuDrawer from "./MenuDrawer";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -112,7 +111,7 @@ const Header = () => {
                             py={0.5}
                             gap={0.5}
                         >
-                            <StarIcon style={{ fontSize: "10px" }} />
+                            <MdStar size={10} />
                             <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                                 PRO
                             </Text>
@@ -135,7 +134,7 @@ const Header = () => {
                             _hover={{ opacity: 0.8 }}
                             transition="opacity 0.2s ease"
                         >
-                            <StarIcon style={{ fontSize: "10px" }} />
+                            <MdStar size={10} />
                             <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                                 UPGRADE
                             </Text>
@@ -147,7 +146,7 @@ const Header = () => {
                     aria-label="Open menu"
                     color="brand.textSecondary"
                 >
-                    <MenuOpenIcon fontSize="small" />
+                    <MdMenuOpen style={{ width: 24, height: 24 }} />
                 </IconButton>
                 </Flex>
             </Flex>

@@ -7,7 +7,7 @@ import {
     Text,
     Textarea,
 } from "@chakra-ui/react";
-import StarIcon from "@mui/icons-material/Star";
+import { MdStar } from "react-icons/md";
 import { Track } from "../../types";
 
 interface Props {
@@ -195,7 +195,7 @@ const TrackNotesDialog = ({ isOpen, onClose, track, onSave, saving, isPro, requi
                                                     py={0.5}
                                                     gap={0.5}
                                                 >
-                                                    <StarIcon style={{ fontSize: "10px" }} />
+                                                    <MdStar size={10} />
                                                     <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                                                         PRO
                                                     </Text>

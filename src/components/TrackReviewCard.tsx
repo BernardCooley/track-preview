@@ -11,13 +11,9 @@ import {
     Text,
 } from "@chakra-ui/react";
 import { Track } from "../../types";
-import ThumbDownAltTwoToneIcon from "@mui/icons-material/ThumbDownAltTwoTone";
-import ThumbUpAltTwoToneIcon from "@mui/icons-material/ThumbUpAltTwoTone";
-import SwipeOutlinedIcon from "@mui/icons-material/SwipeOutlined";
+import { MdThumbDown, MdThumbUp, MdSwipe, MdSkipNext, MdSkipPrevious } from "react-icons/md";
 import AudioPlayer, { RHAP_UI } from "react-h5-audio-player";
 import "react-h5-audio-player/lib/styles.css";
-import SkipNextIcon from "@mui/icons-material/SkipNext";
-import SkipPreviousIcon from "@mui/icons-material/SkipPrevious";
 import FullTrackLinks from "./FullTrackLinks";
 import ToggleTracklist from "./ToggleTracklist";
 import TrackCardIcon from "./TrackCardIcon";
@@ -210,7 +206,7 @@ const TrackReviewCard = ({
                                     animation="swipeHintRock 1.5s ease-in-out infinite"
                                     color="whiteAlpha.700"
                                 >
-                                    <SwipeOutlinedIcon style={{ fontSize: "56px" }} />
+                                    <MdSwipe size={56} />
                                 </Box>
                                 <Flex gap={3} alignItems="center">
                                     <Text fontSize="sm" color="red.400">
@@ -273,9 +269,9 @@ const TrackReviewCard = ({
                             pointerEvents="none"
                         >
                             {swipeDirection === "like" ? (
-                                <ThumbUpAltTwoToneIcon style={{ fontSize: "80px", color: "var(--chakra-colors-green-400)" }} />
+                                <MdThumbUp size={80} color="var(--chakra-colors-green-400)" />
                             ) : (
-                                <ThumbDownAltTwoToneIcon style={{ fontSize: "80px", color: "var(--chakra-colors-red-400)" }} />
+                                <MdThumbDown size={80} color="var(--chakra-colors-red-400)" />
                             )}
                         </Flex>
                     )}
@@ -348,13 +344,13 @@ const TrackReviewCard = ({
                                                 ariaLabel="dislike button"
                                                 onClick={async () => onLikeOrDislike(false)}
                                                 colorPalette="red"
-                                                Icon={ThumbDownAltTwoToneIcon}
+                                                Icon={MdThumbDown}
                                             />
                                             <TrackCardIcon
                                                 ariaLabel="like button"
                                                 onClick={async () => onLikeOrDislike(true)}
                                                 colorPalette="green"
-                                                Icon={ThumbUpAltTwoToneIcon}
+                                                Icon={MdThumbUp}
                                             />
                                         </Flex>
                                     )}
@@ -500,8 +496,8 @@ const TrackReviewCard = ({
                                     customIcons={{
                                         previous:
                                             indexOfCurrentTrack > 0 ? (
-                                                <SkipPreviousIcon
-                                                    style={{ fontSize: "28px" }}
+                                                <MdSkipPrevious
+                                                    size={28}
                                                 />
                                             ) : (
                                                 <Box></Box>
@@ -509,8 +505,8 @@ const TrackReviewCard = ({
                                         next:
                                             indexOfCurrentTrack <
                                             trackList.length - 1 ? (
-                                                <SkipNextIcon
-                                                    style={{ fontSize: "28px" }}
+                                                <MdSkipNext
+                                                    size={28}
                                                 />
                                             ) : (
                                                 <Box></Box>

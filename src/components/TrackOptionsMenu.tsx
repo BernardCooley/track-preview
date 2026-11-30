@@ -1,7 +1,6 @@
 import { Flex, Menu, Button, Text } from "@chakra-ui/react";
 import React from "react";
-import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
-import StarIcon from "@mui/icons-material/Star";
+import { MdMoreHoriz, MdStar } from "react-icons/md";
 
 interface TrackOptionsProps {
     index: number;
@@ -32,7 +31,7 @@ const TrackMenuOptions = ({
                     size="sm"
                     color="brand.textMuted"
                 >
-                    <MoreHorizIcon fontSize="small" />
+                    <MdMoreHoriz size={20} />
                 </Button>
             </Menu.Trigger>
             <Menu.Positioner>
@@ -91,7 +90,7 @@ const TrackMenuOptions = ({
                                         py={0.5}
                                         gap={0.5}
                                     >
-                                        <StarIcon style={{ fontSize: "10px" }} />
+                                        <MdStar size={10} />
                                         <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                                             PRO
                                         </Text>

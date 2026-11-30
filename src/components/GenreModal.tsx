@@ -9,8 +9,7 @@ import {
 import React, { useEffect, useRef, useState } from "react";
 import { isMobile } from "react-device-detect";
 import { TextInput } from "./TextInput";
-import CloseTwoToneIcon from "@mui/icons-material/CloseTwoTone";
-import SearchTwoToneIcon from "@mui/icons-material/SearchTwoTone";
+import { MdClose, MdSearch } from "react-icons/md";
 
 interface Props {
     showGenreSelector: boolean;
@@ -214,7 +213,7 @@ const GenreModal = ({
                                                 color="brand.textMuted"
                                                 size="sm"
                                             >
-                                                <CloseTwoToneIcon fontSize="small" />
+                                                <MdClose size={20} />
                                             </IconButton>
                                         ) : (
                                             <Box
@@ -226,7 +225,7 @@ const GenreModal = ({
                                                 display="flex"
                                                 pointerEvents="none"
                                             >
-                                                <SearchTwoToneIcon fontSize="small" />
+                                                <MdSearch size={20} />
                                             </Box>
                                         )
                                     }

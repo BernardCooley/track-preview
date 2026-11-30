@@ -17,9 +17,7 @@ import {
 } from "@/bff/bff";
 import { useAuthContext } from "../../Contexts/AuthContext";
 import { toaster } from "@/components/toaster";
-import IosShareIcon from "@mui/icons-material/IosShare";
-import AddIcon from "@mui/icons-material/Add";
-import StarIcon from "@mui/icons-material/Star";
+import { MdIosShare, MdAdd, MdStar } from "react-icons/md";
 import { track } from "@amplitude/unified";
 
 interface Props {
@@ -149,7 +147,7 @@ const SpotifyExportButton = ({ requirePro, isPro }: Props) => {
                     aria-label="Export to Spotify"
                     onClick={handleClick}
                 >
-                    <IosShareIcon style={{ fontSize: "14px" }} />
+                    <MdIosShare size={14} />
                 </IconButton>
                 {!isPro && (
                     <Flex
@@ -165,7 +163,7 @@ const SpotifyExportButton = ({ requirePro, isPro }: Props) => {
                         w="14px"
                         pointerEvents="none"
                     >
-                        <StarIcon style={{ fontSize: "9px" }} />
+                        <MdStar size={9} />
                     </Flex>
                 )}
             </Box>

@@ -7,8 +7,7 @@ import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { ZodType, z } from "zod";
-import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import { MdArrowBackIosNew, MdCheckCircle } from "react-icons/md";
 import { sendPasswordResetEmail } from "@/bff/bff";
 
 interface Props {}
@@ -68,7 +67,7 @@ const PasswordReset = ({}: Props) => {
                     aria-label="Back to login"
                     color="brand.textSecondary"
                 >
-                    <ArrowBackIosNewIcon fontSize="small" />
+                    <MdArrowBackIosNew size={20} />
                 </IconButton>
             </Flex>
 
@@ -100,7 +99,7 @@ const PasswordReset = ({}: Props) => {
             >
                 {emailSent ? (
                     <Flex direction="column" alignItems="center" textAlign="center" gap={4} py={6}>
-                        <CheckCircleIcon sx={{ fontSize: 48, color: "var(--chakra-colors-brand-primary)" }} />
+                        <MdCheckCircle size={48} color="var(--chakra-colors-brand-primary)" />
                         <Text
                             fontSize="lg"
                             fontWeight="semibold"

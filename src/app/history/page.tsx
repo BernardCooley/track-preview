@@ -13,10 +13,7 @@ import {
     Table,
     Text,
 } from "@chakra-ui/react";
-import SearchIcon from "@mui/icons-material/Search";
-import CloseIcon from "@mui/icons-material/Close";
-import LibraryAddIcon from "@mui/icons-material/LibraryAdd";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import { MdSearch, MdClose, MdLibraryAdd, MdCheckCircle } from "react-icons/md";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../../../firebase/firebaseInit";
@@ -368,7 +365,7 @@ function HistoryContent() {
                                         pointerEvents="none"
                                         zIndex={1}
                                     >
-                                        <SearchIcon style={{ fontSize: "16px" }} />
+                                        <MdSearch size={16} />
                                     </Flex>
                                     <Input
                                         placeholder="Search artist or track"
@@ -397,7 +394,7 @@ function HistoryContent() {
                                             _hover={{ color: "brand.textPrimary" }}
                                             onClick={() => handleSearchChange("")}
                                         >
-                                            <CloseIcon style={{ fontSize: "14px" }} />
+                                            <MdClose size={14} />
                                         </IconButton>
                                     )}
                                 </Flex>
@@ -546,7 +543,7 @@ function HistoryContent() {
                                                             loading={addingTrackId === track.id}
                                                             _hover={{ color: "brand.primary" }}
                                                         >
-                                                            <LibraryAddIcon fontSize="inherit" />
+                                                            <MdLibraryAdd size="1em" />
                                                         </IconButton>
                                                     </Flex>
                                                 )}
@@ -639,7 +636,7 @@ function HistoryContent() {
                                                             loading={addingTrackId === track.id}
                                                             _hover={{ color: "brand.primary" }}
                                                         >
-                                                            <LibraryAddIcon fontSize="inherit" />
+                                                            <MdLibraryAdd size="1em" />
                                                         </IconButton>
                                                     </Flex>
                                                 )}

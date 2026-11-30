@@ -13,11 +13,7 @@ import React, { useEffect, useState } from "react";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../../../firebase/firebaseInit";
-import StarIcon from "@mui/icons-material/Star";
-import TuneIcon from "@mui/icons-material/Tune";
-import EmailIcon from "@mui/icons-material/Email";
-import LightModeIcon from "@mui/icons-material/LightMode";
-import DarkModeIcon from "@mui/icons-material/DarkMode";
+import { MdStar, MdTune, MdEmail, MdLightMode, MdDarkMode } from "react-icons/md";
 const LibraryExportButton = dynamic(() => import("@/components/LibraryExportButton"), { ssr: false });
 import SettingsSkeleton from "@/components/skeletons/SettingsSkeleton";
 import { useThemeContext } from "../../../context/ThemeContext";
@@ -215,9 +211,9 @@ const SettingsContent = () => {
                             <Flex alignItems="center" gap={3}>
                                 <Flex color="brand.primary" fontSize="sm">
                                     {appearance === "light" ? (
-                                        <DarkModeIcon style={{ fontSize: "20px" }} />
+                                        <MdDarkMode size={20} />
                                     ) : (
-                                        <LightModeIcon style={{ fontSize: "20px" }} />
+                                        <MdLightMode size={20} />
                                     )}
                                 </Flex>
                                 <Text fontSize="sm" fontWeight="medium" color="brand.textSecondary">
@@ -249,7 +245,7 @@ const SettingsContent = () => {
                                             py={0.5}
                                             gap={0.5}
                                         >
-                                            <StarIcon style={{ fontSize: "10px" }} />
+                                            <MdStar size={10} />
                                             <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                                                 PRO
                                             </Text>
@@ -356,7 +352,7 @@ const SettingsContent = () => {
                 >
                     <Flex alignItems="center" justifyContent="space-between" mb={savedGenres.length > 0 ? 2 : 6}>
                         <Flex alignItems="center" gap={2}>
-                            <TuneIcon style={{ fontSize: "20px", color: "var(--chakra-colors-brand-primary)" }} />
+                            <MdTune size={20} color="var(--chakra-colors-brand-primary)" />
                             <Text
                                 fontSize="lg"
                                 fontWeight="semibold"
@@ -374,7 +370,7 @@ const SettingsContent = () => {
                                     py={0.5}
                                     gap={0.5}
                                 >
-                                    <StarIcon style={{ fontSize: "10px" }} />
+                                    <MdStar size={10} />
                                     <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                                         PRO
                                     </Text>
@@ -471,7 +467,7 @@ const SettingsContent = () => {
                         p={[5, 6]}
                     >
                         <Flex alignItems="center" gap={2} mb={6}>
-                            <EmailIcon style={{ fontSize: "20px", color: "var(--chakra-colors-brand-primary)" }} />
+                            <MdEmail size={20} color="var(--chakra-colors-brand-primary)" />
                             <Text
                                 fontSize="lg"
                                 fontWeight="semibold"

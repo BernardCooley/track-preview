@@ -3,9 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Box, Button, Flex, Text } from "@chakra-ui/react";
 import { isMobile } from "react-device-detect";
-import GetAppIcon from "@mui/icons-material/GetApp";
-import CloseIcon from "@mui/icons-material/Close";
-import IosShareIcon from "@mui/icons-material/IosShare";
+import { MdGetApp, MdClose, MdIosShare } from "react-icons/md";
 
 const DISMISSED_KEY = "pwa-install-dismissed";
 const LIBRARY_THRESHOLD = 20;
@@ -79,8 +77,8 @@ export default function InstallPrompt({
             <Flex justifyContent="space-between" alignItems="flex-start" gap={3}>
                 <Flex direction="column" gap={2} flex={1}>
                     <Flex alignItems="center" gap={2}>
-                        <GetAppIcon
-                            style={{ fontSize: "20px", color: "var(--chakra-colors-brand-primary)" }}
+                        <MdGetApp
+                            size={20} color="var(--chakra-colors-brand-primary)"
                         />
                         <Text
                             fontSize="sm"
@@ -93,7 +91,7 @@ export default function InstallPrompt({
                     {isIOS ? (
                         <Text fontSize="xs" color="brand.textSecondary">
                             Tap{" "}
-                            <IosShareIcon style={{ fontSize: "14px", verticalAlign: "middle" }} />
+                            <MdIosShare size={14} style={{ verticalAlign: "middle" }} />
                             {" "}then &quot;Add to Home Screen&quot; for quick access.
                         </Text>
                     ) : (
@@ -123,7 +121,7 @@ export default function InstallPrompt({
                     p={1}
                     aria-label="Dismiss"
                 >
-                    <CloseIcon style={{ fontSize: "16px" }} />
+                    <MdClose size={16} />
                 </Button>
             </Flex>
         </Box>

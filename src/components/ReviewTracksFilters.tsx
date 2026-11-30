@@ -10,7 +10,7 @@ import {
 } from "@chakra-ui/react";
 import { arrayRange, getCurrentYear } from "../../utils";
 import { useReadLocalStorage } from "usehooks-ts";
-import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import { MdAccountCircle } from "react-icons/md";
 import { useRouter } from "next/navigation";
 
 interface Props {
@@ -273,7 +273,7 @@ const ReviewTracksFilters = forwardRef(
                                     aria-label="settings page"
                                     fontSize="3xl"
                                 >
-                                    <AccountCircleIcon fontSize="inherit" />
+                                    <MdAccountCircle size="1em" />
                                 </IconButton>
                             </Box>
                         </Flex>

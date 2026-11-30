@@ -52,7 +52,7 @@ const TrackCardIcon = ({
                     : {}
             }
         >
-            <Icon fontSize="inherit" style={{ color: colorPalette === "red" ? "#f87171" : colorPalette === "green" ? "#4ade80" : undefined }} />
+            <Icon style={{ width: "1em", height: "1em", color: colorPalette === "red" ? "#f87171" : colorPalette === "green" ? "#4ade80" : undefined }} />
         </IconButton>
     );
 };
