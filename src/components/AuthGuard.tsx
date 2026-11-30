@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { onAuthStateChanged } from "firebase/auth";
 import { getFirebaseAuth } from "../../firebase/firebaseInit";
 import { useRouter } from "next/navigation";
@@ -11,8 +10,6 @@ const AuthGuard = ({ children }: { children: React.ReactNode }) => {
     const router = useRouter();
     const [checked, setChecked] = useState(false);
     const [authenticated, setAuthenticated] = useState(false);
-    const showSkeleton = useDelayedLoading(!checked || !authenticated);
-
     useEffect(() => {
         let unsubscribe: (() => void) | undefined;
         getFirebaseAuth().then((auth) => {
@@ -29,7 +26,7 @@ const AuthGuard = ({ children }: { children: React.ReactNode }) => {
     }, [router]);
 
     if (!checked || !authenticated) {
-        return showSkeleton ? <AuthGuardSkeleton /> : null;
+        return <AuthGuardSkeleton />;
     }
 
     return <>{children}</>;
