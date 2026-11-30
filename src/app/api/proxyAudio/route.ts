@@ -1,11 +1,67 @@
 import { NextResponse } from "next/server";
 
+const ALLOWED_HOSTNAMES = [
+    "cdns-preview-d.dzcdn.net",
+    "cdns-preview-e.dzcdn.net",
+    "cdns-preview-f.dzcdn.net",
+    "cdns-preview-0.dzcdn.net",
+    "cdns-preview-1.dzcdn.net",
+    "cdns-preview-2.dzcdn.net",
+    "cdns-preview-3.dzcdn.net",
+    "cdns-preview-4.dzcdn.net",
+    "cdns-preview-5.dzcdn.net",
+    "cdns-preview-6.dzcdn.net",
+    "cdns-preview-7.dzcdn.net",
+    "cdns-preview-8.dzcdn.net",
+    "cdns-preview-9.dzcdn.net",
+];
+
+function isAllowedUrl(urlString: string): boolean {
+    let parsed: URL;
+    try {
+        parsed = new URL(urlString);
+    } catch {
+        return false;
+    }
+
+    if (parsed.protocol !== "https:") {
+        return false;
+    }
+
+    if (parsed.port !== "" && parsed.port !== "443") {
+        return false;
+    }
+
+    const hostname = parsed.hostname.toLowerCase();
+    if (ALLOWED_HOSTNAMES.includes(hostname)) {
+        return true;
+    }
+
+    if (
+        hostname.endsWith(".dzcdn.net") ||
+        hostname.endsWith(".deezer.com") ||
+        hostname.endsWith(".itunes.apple.com") ||
+        hostname.endsWith(".mzstatic.com")
+    ) {
+        return true;
+    }
+
+    return false;
+}
+
 export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const url = searchParams.get("url");
 
     if (!url) {
         return NextResponse.json({ error: "Missing url param" }, { status: 400 });
+    }
+
+    if (!isAllowedUrl(url)) {
+        return NextResponse.json(
+            { error: "URL not allowed" },
+            { status: 403 }
+        );
     }
 
     try {
