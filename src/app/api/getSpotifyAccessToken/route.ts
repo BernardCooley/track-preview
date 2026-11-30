@@ -6,7 +6,7 @@ export async function GET() {
         headers: {
             "Content-Type": "application/x-www-form-urlencoded",
         },
-        body: `grant_type=client_credentials&client_id=${process.env.NEXT_PUBLIC_SPOTIFY_CLIENT_ID}&client_secret=${process.env.NEXT_PUBLIC_SPOTIFY_SECRET}`,
+        body: `grant_type=client_credentials&client_id=${process.env.NEXT_PUBLIC_SPOTIFY_CLIENT_ID}&client_secret=${process.env.SPOTIFY_SECRET}`,
     };
 
     try {
