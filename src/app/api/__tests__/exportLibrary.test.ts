@@ -152,6 +152,30 @@ describe("exportLibrary", () => {
         ]);
     });
 
+    it("userId is parameterised — not in SQL string", async () => {
+        mockQueryRaw.mockResolvedValueOnce(sampleTracks);
+
+        await POST(makeRequest({ userId: "user-1" }));
+
+        const query = mockQueryRaw.mock.calls[0][0];
+        const sqlStr = query.strings.join("");
+        expect(sqlStr).not.toContain("user-1");
+        expect(query.values).toContain("user-1");
+    });
+
+    it("SQL injection via userId is parameterised away", async () => {
+        const { verifyAuth } = await import("@/lib/auth");
+        (verifyAuth as any).mockResolvedValueOnce({ uid: "'; DROP TABLE \"Track\"; --" });
+        mockQueryRaw.mockResolvedValueOnce(sampleTracks);
+
+        await POST(makeRequest({ userId: "user-1" }));
+
+        const query = mockQueryRaw.mock.calls[0][0];
+        const sqlStr = query.strings.join("");
+        expect(sqlStr).not.toContain("DROP");
+        expect(query.values).toContain("'; DROP TABLE \"Track\"; --");
+    });
+
     it("returns 500 on database error", async () => {
         mockQueryRaw.mockRejectedValue(new Error("DB error"));
 

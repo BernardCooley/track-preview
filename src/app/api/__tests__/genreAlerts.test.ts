@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 const mockGroupBy = vi.fn();
 const mockUserFindMany = vi.fn();
@@ -45,6 +45,12 @@ describe("dailyMaintenance — genre alerts", () => {
     beforeEach(() => {
         vi.clearAllMocks();
         vi.stubEnv("CRON_SECRET", "test-secret");
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date("2026-11-25T12:00:00Z"));
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
     });
 
     it("returns 401 without valid auth", async () => {

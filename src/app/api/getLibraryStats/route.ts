@@ -11,80 +11,80 @@ export async function POST(req: Request) {
     try {
         const totalTracks: { count: bigint }[] =
             (await prisma?.$queryRaw(
-                Prisma.raw(`
+                Prisma.sql`
                     SELECT COUNT(*)::bigint AS count
                     FROM "Review" r
-                    WHERE r."userId" = '${userId}' AND r."currentReviewStep" = 4
-                `)
+                    WHERE r."userId" = ${userId} AND r."currentReviewStep" = 4
+                `
             )) || [];
 
         const genreBreakdown: { genre: string; count: bigint }[] =
             (await prisma?.$queryRaw(
-                Prisma.raw(`
+                Prisma.sql`
                     SELECT t."genre", COUNT(*)::bigint AS count
                     FROM "Review" r
                     INNER JOIN "Track" t ON t.id = r."trackId"
-                    WHERE r."userId" = '${userId}' AND r."currentReviewStep" = 4
+                    WHERE r."userId" = ${userId} AND r."currentReviewStep" = 4
                     GROUP BY t."genre"
                     ORDER BY count DESC
-                `)
+                `
             )) || [];
 
         const decadeDistribution: { decade: number; count: bigint }[] =
             (await prisma?.$queryRaw(
-                Prisma.raw(`
+                Prisma.sql`
                     SELECT (t."releaseYear" / 10 * 10) AS decade, COUNT(*)::bigint AS count
                     FROM "Review" r
                     INNER JOIN "Track" t ON t.id = r."trackId"
-                    WHERE r."userId" = '${userId}' AND r."currentReviewStep" = 4
+                    WHERE r."userId" = ${userId} AND r."currentReviewStep" = 4
                     GROUP BY decade
                     ORDER BY decade ASC
-                `)
+                `
             )) || [];
 
         const topArtists: { artist: string; count: bigint }[] =
             (await prisma?.$queryRaw(
-                Prisma.raw(`
+                Prisma.sql`
                     SELECT t."artist", COUNT(*)::bigint AS count
                     FROM "Review" r
                     INNER JOIN "Track" t ON t.id = r."trackId"
-                    WHERE r."userId" = '${userId}' AND r."currentReviewStep" = 4
+                    WHERE r."userId" = ${userId} AND r."currentReviewStep" = 4
                     GROUP BY t."artist"
                     ORDER BY count DESC
                     LIMIT 10
-                `)
+                `
             )) || [];
 
         const purchasedCount: { count: bigint }[] =
             (await prisma?.$queryRaw(
-                Prisma.raw(`
+                Prisma.sql`
                     SELECT COUNT(*)::bigint AS count
                     FROM "Review" r
-                    WHERE r."userId" = '${userId}' AND r."currentReviewStep" = 4 AND r."purchased" = true
-                `)
+                    WHERE r."userId" = ${userId} AND r."currentReviewStep" = 4 AND r."purchased" = true
+                `
             )) || [];
 
         const totalReviewed: { count: bigint }[] =
             (await prisma?.$queryRaw(
-                Prisma.raw(`
+                Prisma.sql`
                     SELECT COUNT(*)::bigint AS count
                     FROM "Review" r
-                    WHERE r."userId" = '${userId}'
-                `)
+                    WHERE r."userId" = ${userId}
+                `
             )) || [];
 
         const topReleases: { releaseTitle: string; artist: string; count: bigint }[] =
             (await prisma?.$queryRaw(
-                Prisma.raw(`
+                Prisma.sql`
                     SELECT t."releaseTitle", t."artist", COUNT(*)::bigint AS count
                     FROM "Review" r
                     INNER JOIN "Track" t ON t.id = r."trackId"
-                    WHERE r."userId" = '${userId}' AND r."currentReviewStep" = 4
+                    WHERE r."userId" = ${userId} AND r."currentReviewStep" = 4
                     GROUP BY t."releaseTitle", t."artist"
                     HAVING COUNT(*) > 1
                     ORDER BY count DESC
                     LIMIT 10
-                `)
+                `
             )) || [];
 
         const total = Number(totalTracks[0]?.count ?? 0);

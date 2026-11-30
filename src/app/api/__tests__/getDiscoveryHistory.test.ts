@@ -48,9 +48,9 @@ describe("getDiscoveryHistory", () => {
 
         await POST(makeRequest({ userId: "user-1" }));
 
-        const queryStr = mockQueryRaw.mock.calls[0][0].strings.join("");
-        expect(queryStr).toContain("LIMIT 50");
-        expect(queryStr).toContain("OFFSET 0");
+        const query = mockQueryRaw.mock.calls[0][0];
+        expect(query.values).toContain(50);
+        expect(query.values).toContain(0);
     });
 
     it("applies custom limit and offset", async () => {
@@ -58,9 +58,9 @@ describe("getDiscoveryHistory", () => {
 
         await POST(makeRequest({ userId: "user-1", limit: 20, offset: 40 }));
 
-        const queryStr = mockQueryRaw.mock.calls[0][0].strings.join("");
-        expect(queryStr).toContain("LIMIT 20");
-        expect(queryStr).toContain("OFFSET 40");
+        const query = mockQueryRaw.mock.calls[0][0];
+        expect(query.values).toContain(20);
+        expect(query.values).toContain(40);
     });
 
     it("adds search condition for title and artist", async () => {
@@ -69,18 +69,19 @@ describe("getDiscoveryHistory", () => {
         await POST(makeRequest({ userId: "user-1", search: "techno" }));
 
         const queryStr = mockQueryRaw.mock.calls[0][0].strings.join("");
-        expect(queryStr).toContain("LOWER(t.\"title\") LIKE '%techno%'");
-        expect(queryStr).toContain("LOWER(t.\"artist\") LIKE '%techno%'");
+        expect(queryStr).toContain('LOWER(t."title") LIKE');
+        expect(queryStr).toContain('LOWER(t."artist") LIKE');
+        const query = mockQueryRaw.mock.calls[0][0];
+        expect(query.values).toContain("%techno%");
     });
 
-    it("escapes single quotes in search term", async () => {
+    it("passes search term as parameter without manual escaping", async () => {
         mockQueryRaw.mockResolvedValue([]);
 
         await POST(makeRequest({ userId: "user-1", search: "it's" }));
 
-        const queryStr = mockQueryRaw.mock.calls[0][0].strings.join("");
-        expect(queryStr).toContain("it''s");
-        expect(queryStr).not.toContain("it's%");
+        const query = mockQueryRaw.mock.calls[0][0];
+        expect(query.values).toContain("%it's%");
     });
 
     it("adds status filter condition", async () => {
@@ -89,7 +90,9 @@ describe("getDiscoveryHistory", () => {
         await POST(makeRequest({ userId: "user-1", status: 0 }));
 
         const queryStr = mockQueryRaw.mock.calls[0][0].strings.join("");
-        expect(queryStr).toContain("r.\"currentReviewStep\" = 0");
+        expect(queryStr).toContain('r."currentReviewStep" =');
+        const query = mockQueryRaw.mock.calls[0][0];
+        expect(query.values).toContain(0);
     });
 
     it("does not add status condition when not provided", async () => {
@@ -99,6 +102,50 @@ describe("getDiscoveryHistory", () => {
 
         const queryStr = mockQueryRaw.mock.calls[0][0].strings.join("");
         expect(queryStr).not.toContain('"currentReviewStep" =');
+    });
+
+    it("userId is parameterised — not in SQL string", async () => {
+        mockQueryRaw.mockResolvedValue([]);
+
+        await POST(makeRequest({ userId: "user-1" }));
+
+        const query = mockQueryRaw.mock.calls[0][0];
+        const sqlStr = query.strings.join("");
+        expect(sqlStr).not.toContain("user-1");
+        expect(query.values).toContain("user-1");
+    });
+
+    it("SQL injection via userId is parameterised away", async () => {
+        const { verifyAuth } = await import("@/lib/auth");
+        (verifyAuth as any).mockResolvedValueOnce({ uid: "'; DROP TABLE \"Review\"; --" });
+        mockQueryRaw.mockResolvedValue([]);
+
+        await POST(makeRequest({ userId: "user-1" }));
+
+        const query = mockQueryRaw.mock.calls[0][0];
+        const sqlStr = query.strings.join("");
+        expect(sqlStr).not.toContain("DROP");
+        expect(query.values).toContain("'; DROP TABLE \"Review\"; --");
+    });
+
+    it("SQL injection via search term is parameterised away", async () => {
+        mockQueryRaw.mockResolvedValue([]);
+
+        await POST(makeRequest({ userId: "user-1", search: "'; DROP TABLE \"Track\"; --" }));
+
+        const query = mockQueryRaw.mock.calls[0][0];
+        const sqlStr = query.strings.join("");
+        expect(sqlStr).not.toContain("DROP");
+    });
+
+    it("SQL injection via status is parameterised away", async () => {
+        mockQueryRaw.mockResolvedValue([]);
+
+        await POST(makeRequest({ userId: "user-1", status: "1; DROP TABLE \"Track\"" }));
+
+        const query = mockQueryRaw.mock.calls[0][0];
+        const sqlStr = query.strings.join("");
+        expect(sqlStr).not.toContain("DROP");
     });
 
     it("returns 500 on database error", async () => {
