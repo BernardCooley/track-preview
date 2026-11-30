@@ -16,11 +16,10 @@ import {
     Text,
 } from "@chakra-ui/react";
 import { toaster } from "@/components/toaster";
-import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
-import VisibilityIcon from "@mui/icons-material/Visibility";
+import { MdVisibility, MdVisibilityOff } from "react-icons/md";
 import { LoginUser } from "../../firebase/utils";
 import { signOut } from "firebase/auth";
-import { auth } from "../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../firebase/firebaseInit";
 import { useLocalStorage } from "usehooks-ts";
 import { sendVerificationEmail } from "@/bff/bff";
 
@@ -91,6 +90,7 @@ const SignIn = () => {
                 setHasPreviouslyLoggedIn(true);
             } else {
                 const email = user?.user.email;
+                const auth = await getFirebaseAuth();
                 await signOut(auth);
                 setUnverifiedEmail(email || null);
                 setAuthError(
@@ -155,9 +155,9 @@ const SignIn = () => {
                                 color="brand.textMuted"
                             >
                                 {showPassword ? (
-                                    <VisibilityIcon fontSize="small" />
+                                    <MdVisibility size={20} />
                                 ) : (
-                                    <VisibilityOffIcon fontSize="small" />
+                                    <MdVisibilityOff size={20} />
                                 )}
                             </IconButton>
                         }

@@ -13,18 +13,16 @@ import {
     Table,
     Text,
 } from "@chakra-ui/react";
-import SearchIcon from "@mui/icons-material/Search";
-import CloseIcon from "@mui/icons-material/Close";
-import LibraryAddIcon from "@mui/icons-material/LibraryAdd";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import { MdSearch, MdClose, MdLibraryAdd, MdCheckCircle } from "react-icons/md";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../../firebase/firebaseInit";
 import AuthGuard from "@/components/AuthGuard";
 import BackHeader from "@/components/BackHeader";
 import HistorySkeleton from "@/components/skeletons/HistorySkeleton";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
-import AudioPlayer from "@/components/AudioPlayer";
+import dynamic from "next/dynamic";
+const AudioPlayer = dynamic(() => import("@/components/AudioPlayer"), { ssr: false });
 import { useAuthContext } from "../../../Contexts/AuthContext";
 import { useTrackContext } from "../../../context/TrackContext";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -107,16 +105,19 @@ function HistoryContent() {
     }, [user?.uid]);
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
-            if (fbUser?.uid) {
-                updateUser({ email: fbUser.email || "", uid: fbUser.uid });
-                if (!userProfile) {
-                    const profile = await getUserProfile({ userId: fbUser.uid });
-                    if (profile) updateUserProfile(profile);
+        let unsubscribe: (() => void) | undefined;
+        getFirebaseAuth().then((auth) => {
+            unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
+                if (fbUser?.uid) {
+                    updateUser({ email: fbUser.email || "", uid: fbUser.uid });
+                    if (!userProfile) {
+                        const profile = await getUserProfile({ userId: fbUser.uid });
+                        if (profile) updateUserProfile(profile);
+                    }
                 }
-            }
+            });
         });
-        return unsubscribe;
+        return () => unsubscribe?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
@@ -367,7 +368,7 @@ function HistoryContent() {
                                         pointerEvents="none"
                                         zIndex={1}
                                     >
-                                        <SearchIcon style={{ fontSize: "16px" }} />
+                                        <MdSearch size={16} />
                                     </Flex>
                                     <Input
                                         placeholder="Search artist or track"
@@ -396,7 +397,7 @@ function HistoryContent() {
                                             _hover={{ color: "brand.textPrimary" }}
                                             onClick={() => handleSearchChange("")}
                                         >
-                                            <CloseIcon style={{ fontSize: "14px" }} />
+                                            <MdClose size={14} />
                                         </IconButton>
                                     )}
                                 </Flex>
@@ -545,7 +546,7 @@ function HistoryContent() {
                                                             loading={addingTrackId === track.id}
                                                             _hover={{ color: "brand.primary" }}
                                                         >
-                                                            <LibraryAddIcon fontSize="inherit" />
+                                                            <MdLibraryAdd size="1em" />
                                                         </IconButton>
                                                     </Flex>
                                                 )}
@@ -638,7 +639,7 @@ function HistoryContent() {
                                                             loading={addingTrackId === track.id}
                                                             _hover={{ color: "brand.primary" }}
                                                         >
-                                                            <LibraryAddIcon fontSize="inherit" />
+                                                            <MdLibraryAdd size="1em" />
                                                         </IconButton>
                                                     </Flex>
                                                 )}

@@ -1,7 +1,8 @@
 "use client";
 import BackHeader from "@/components/BackHeader";
 import AuthGuard from "@/components/AuthGuard";
-import GenreModal from "@/components/GenreModal";
+import dynamic from "next/dynamic";
+const GenreModal = dynamic(() => import("@/components/GenreModal"), { ssr: false });
 import UpgradePrompt from "@/components/UpgradePrompt";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuthContext } from "../../../Contexts/AuthContext";
@@ -11,13 +12,9 @@ import { Box, Button, Dialog, Flex, Heading, Switch, Text } from "@chakra-ui/rea
 import React, { useEffect, useState } from "react";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../../firebase/firebaseInit";
-import StarIcon from "@mui/icons-material/Star";
-import TuneIcon from "@mui/icons-material/Tune";
-import EmailIcon from "@mui/icons-material/Email";
-import LightModeIcon from "@mui/icons-material/LightMode";
-import DarkModeIcon from "@mui/icons-material/DarkMode";
-import LibraryExportButton from "@/components/LibraryExportButton";
+import { getFirebaseAuth } from "../../../firebase/firebaseInit";
+import { MdStar, MdTune, MdEmail, MdLightMode, MdDarkMode } from "react-icons/md";
+const LibraryExportButton = dynamic(() => import("@/components/LibraryExportButton"), { ssr: false });
 import SettingsSkeleton from "@/components/skeletons/SettingsSkeleton";
 import { useThemeContext } from "../../../context/ThemeContext";
 import { useTrackContext } from "../../../context/TrackContext";
@@ -59,25 +56,28 @@ const SettingsContent = () => {
     }, [userProfile?.genreAlerts, userProfile?.genreAlertFrequency, userProfile?.genreEmailsEnabled]);
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-            if (firebaseUser?.uid && firebaseUser.email) {
-                updateUser({ email: firebaseUser.email, uid: firebaseUser.uid });
-                const profile = await getUserProfile({ userId: firebaseUser.uid });
-                if (profile) {
-                    updateUserProfile(profile);
-                    const needsEmailSync = profile.email !== firebaseUser.email;
+        let unsubscribe: (() => void) | undefined;
+        getFirebaseAuth().then((auth) => {
+            unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+                if (firebaseUser?.uid && firebaseUser.email) {
+                    updateUser({ email: firebaseUser.email, uid: firebaseUser.uid });
+                    const profile = await getUserProfile({ userId: firebaseUser.uid });
+                    if (profile) {
+                        updateUserProfile(profile);
+                        const needsEmailSync = profile.email !== firebaseUser.email;
 
-                    if (needsEmailSync) {
-                        const updated = await mutateUserProfile({
-                            userId: firebaseUser.uid,
-                            email: firebaseUser.email,
-                        });
-                        updateUserProfile(updated);
+                        if (needsEmailSync) {
+                            const updated = await mutateUserProfile({
+                                userId: firebaseUser.uid,
+                                email: firebaseUser.email,
+                            });
+                            updateUserProfile(updated);
+                        }
                     }
                 }
-            }
+            });
         });
-        return unsubscribe;
+        return () => unsubscribe?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
@@ -214,9 +214,9 @@ const SettingsContent = () => {
                             <Flex alignItems="center" gap={3}>
                                 <Flex color="brand.primary" fontSize="sm">
                                     {appearance === "light" ? (
-                                        <DarkModeIcon style={{ fontSize: "20px" }} />
+                                        <MdDarkMode size={20} />
                                     ) : (
-                                        <LightModeIcon style={{ fontSize: "20px" }} />
+                                        <MdLightMode size={20} />
                                     )}
                                 </Flex>
                                 <Text fontSize="sm" fontWeight="medium" color="brand.textSecondary">
@@ -248,7 +248,7 @@ const SettingsContent = () => {
                                             py={0.5}
                                             gap={0.5}
                                         >
-                                            <StarIcon style={{ fontSize: "10px" }} />
+                                            <MdStar size={10} />
                                             <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                                                 PRO
                                             </Text>
@@ -355,7 +355,7 @@ const SettingsContent = () => {
                 >
                     <Flex alignItems="center" justifyContent="space-between" mb={savedGenres.length > 0 ? 2 : 6}>
                         <Flex alignItems="center" gap={2}>
-                            <TuneIcon style={{ fontSize: "20px", color: "var(--chakra-colors-brand-primary)" }} />
+                            <MdTune size={20} color="var(--chakra-colors-brand-primary)" />
                             <Text
                                 fontSize="lg"
                                 fontWeight="semibold"
@@ -373,7 +373,7 @@ const SettingsContent = () => {
                                     py={0.5}
                                     gap={0.5}
                                 >
-                                    <StarIcon style={{ fontSize: "10px" }} />
+                                    <MdStar size={10} />
                                     <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                                         PRO
                                     </Text>
@@ -470,7 +470,7 @@ const SettingsContent = () => {
                         p={[5, 6]}
                     >
                         <Flex alignItems="center" gap={2} mb={6}>
-                            <EmailIcon style={{ fontSize: "20px", color: "var(--chakra-colors-brand-primary)" }} />
+                            <MdEmail size={20} color="var(--chakra-colors-brand-primary)" />
                             <Text
                                 fontSize="lg"
                                 fontWeight="semibold"

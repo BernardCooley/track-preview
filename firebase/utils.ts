@@ -9,12 +9,11 @@ import {
     sendEmailVerification,
     User,
     UserCredential,
-    getAuth,
     updateEmail,
     updatePassword,
     reauthenticateWithCredential,
 } from "firebase/auth";
-import { auth } from "./firebaseInit";
+import { getFirebaseAuth } from "./firebaseInit";
 import { deleteUserProfile } from "@/bff/bff";
 
 export const LoginUser = async (
@@ -22,6 +21,7 @@ export const LoginUser = async (
     password: string
 ): Promise<UserCredential | null> => {
     try {
+        const auth = await getFirebaseAuth();
         const user = await signInWithEmailAndPassword(auth, email, password);
         return user;
     } catch (error) {
@@ -35,6 +35,7 @@ export const LogOut = async (
     redirect: string = "/loginRegister?login=true"
 ) => {
     try {
+        const auth = await getFirebaseAuth();
         await signOut(auth);
         router.push(redirect);
     } catch (error) {
@@ -48,6 +49,7 @@ export const RegisterUser = async (
     password: string
 ): Promise<UserCredential | null> => {
     try {
+        const auth = await getFirebaseAuth();
         const user = await createUserWithEmailAndPassword(
             auth,
             email,
@@ -63,6 +65,7 @@ export const RegisterUser = async (
 
 export const ResetPassword = async (email: string) => {
     try {
+        const auth = await getFirebaseAuth();
         await sendPasswordResetEmail(auth, email);
     } catch (error) {
         console.error(error);
@@ -71,6 +74,7 @@ export const ResetPassword = async (email: string) => {
 };
 
 export const DeleteUser = async () => {
+    const auth = await getFirebaseAuth();
     const user = auth.currentUser;
     if (!user) throw new Error("No current user");
 
@@ -89,17 +93,12 @@ export const SendVerificationEmail = async (user: User) => {
 
 export const GetCurrentUser = async (): Promise<User | null> => {
     try {
-        const auth = getAuth();
-
-        if (auth) {
-            return auth.currentUser;
-        }
+        const auth = await getFirebaseAuth();
+        return auth.currentUser;
     } catch (error) {
         console.error(error);
         throw error;
     }
-
-    return null;
 };
 
 export const UpdateUserEmail = async (email: string, user: User) => {

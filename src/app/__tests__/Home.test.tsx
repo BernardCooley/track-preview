@@ -8,8 +8,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import type { User as FirebaseUser } from "firebase/auth";
 
 vi.mock("../../../firebase/firebaseInit", () => ({
-    auth: { currentUser: null },
-    provider: {},
+    getFirebaseAuth: vi.fn(() => Promise.resolve({ currentUser: null })),
 }));
 
 vi.mock("../../../firebase/utils", () => ({

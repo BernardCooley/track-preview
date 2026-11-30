@@ -1,8 +1,6 @@
 import React from "react";
 import { Flex, IconButton, Text } from "@chakra-ui/react";
-import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-import PlayArrowIcon from "@mui/icons-material/PlayArrow";
-import ShopIcon from "@mui/icons-material/Shop";
+import { MdChevronLeft, MdPlayArrow, MdShop } from "react-icons/md";
 import { Track } from "../../types";
 import { useLibraryParams } from "@/hooks/useLibraryParams";
 
@@ -59,7 +57,7 @@ const ReleaseHeader = ({
                     updatePreviousTracks([]);
                 }}
             >
-                <ChevronLeftIcon fontSize="inherit" />
+                <MdChevronLeft size="1em" />
             </IconButton>
             <Flex direction="column" gap={0.5} flex={1}>
                 <Flex gap={2} alignItems="baseline">
@@ -98,7 +96,7 @@ const ReleaseHeader = ({
                 aria-label="play all"
                 size="sm"
             >
-                <PlayArrowIcon fontSize="inherit" />
+                <MdPlayArrow size="1em" />
             </IconButton>
             <IconButton
                 color="brand.primary"
@@ -111,7 +109,7 @@ const ReleaseHeader = ({
                 aria-label="buy release"
                 size="sm"
             >
-                <ShopIcon fontSize="inherit" />
+                <MdShop size="1em" />
             </IconButton>
         </Flex>
     );

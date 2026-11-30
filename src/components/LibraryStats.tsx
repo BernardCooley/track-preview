@@ -5,7 +5,7 @@ import { Box, Flex, Text } from "@chakra-ui/react";
 import { fetchLibraryStats, LibraryStats as LibraryStatsType } from "@/bff/bff";
 import { useAuthContext } from "../../Contexts/AuthContext";
 import Loading from "./Loading";
-import StarIcon from "@mui/icons-material/Star";
+import { MdStar } from "react-icons/md";
 
 interface Props {
     onClose: () => void;
@@ -285,7 +285,7 @@ const LibraryStats = ({ onClose, isPro, requirePro }: Props) => {
                         gap={0.5}
                         flexShrink={0}
                     >
-                        <StarIcon style={{ fontSize: "10px" }} />
+                        <MdStar size={10} />
                         <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                             PRO
                         </Text>

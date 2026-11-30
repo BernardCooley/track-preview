@@ -1,12 +1,13 @@
 import { User } from "@prisma/client";
 import { AccessToken, DiscoveryHistoryTrack, Review, SearchedTrack, Track } from "../../types";
 import { getCurrentYear } from "../../utils";
-import { auth } from "../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../firebase/firebaseInit";
 
 async function getAuthHeaders(): Promise<Record<string, string>> {
-    const user = auth.currentUser;
-    if (!user) return {};
     try {
+        const auth = await getFirebaseAuth();
+        const user = auth.currentUser;
+        if (!user) return {};
         const token = await user.getIdToken();
         return { Authorization: `Bearer ${token}` };
     } catch {

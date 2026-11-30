@@ -2,7 +2,7 @@
 
 import { Box, Flex, IconButton, Text } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
-import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import { MdChevronLeft } from "react-icons/md";
 
 interface Props {
     title: string;
@@ -35,7 +35,7 @@ const BackHeader = ({ title, href }: Props) => {
                     aria-label="Go back"
                     color="brand.textSecondary"
                 >
-                    <ChevronLeftIcon fontSize="small" />
+                    <MdChevronLeft size={20} />
                 </IconButton>
                 <Text
                     fontSize="md"

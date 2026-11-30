@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../../../firebase/firebaseInit";
 import SubscriptionSuccessSkeleton from "@/components/skeletons/SubscriptionSuccessSkeleton";
 
 export default function SpotifyCallbackPage() {
@@ -19,10 +19,13 @@ export default function SpotifyCallbackPage() {
     const showSkeleton = useDelayedLoading(status === "processing");
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
-            if (user) setAuthReady(true);
+        let unsubscribe: (() => void) | undefined;
+        getFirebaseAuth().then((auth) => {
+            unsubscribe = onAuthStateChanged(auth, (user) => {
+                if (user) setAuthReady(true);
+            });
         });
-        return unsubscribe;
+        return () => unsubscribe?.();
     }, []);
 
     useEffect(() => {

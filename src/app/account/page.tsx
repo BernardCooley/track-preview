@@ -24,16 +24,14 @@ import {
 import { sendVerificationEmail, spotifyDisconnect, getUserProfile, createPortalSession, createCheckoutSession, syncSubscription, requestRefund } from "@/bff/bff";
 import { useRouter } from "next/navigation";
 import BackHeader from "@/components/BackHeader";
-import EditIcon from "@mui/icons-material/Edit";
+import { MdEdit, MdVisibility, MdVisibilityOff } from "react-icons/md";
 import {
     onAuthStateChanged,
     User as UserAccount,
 } from "firebase/auth";
-import { auth } from "../../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../../firebase/firebaseInit";
 import { User } from "../../../types";
 import { TextInput } from "@/components/TextInput";
-import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
-import VisibilityIcon from "@mui/icons-material/Visibility";
 import AuthGuard from "@/components/AuthGuard";
 import { useAuthContext } from "../../../Contexts/AuthContext";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -85,6 +83,7 @@ const Settings = () => {
     );
 
     const isUserLoggedIn = useCallback(async () => {
+        const auth = await getFirebaseAuth();
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 await user.reload();
@@ -878,7 +877,7 @@ const Settings = () => {
                                             color="brand.textSecondary"
                                             size="sm"
                                         >
-                                            <EditIcon fontSize="small" />
+                                            <MdEdit size={20} />
                                         </IconButton>
                                     </>
                                 )}
@@ -946,9 +945,9 @@ const Settings = () => {
                                                     size="sm"
                                                 >
                                                     {showPassword ? (
-                                                        <VisibilityIcon fontSize="small" />
+                                                        <MdVisibility size={20} />
                                                     ) : (
-                                                        <VisibilityOffIcon fontSize="small" />
+                                                        <MdVisibilityOff size={20} />
                                                     )}
                                                 </IconButton>
                                             }
@@ -1019,7 +1018,7 @@ const Settings = () => {
                                             color="brand.textSecondary"
                                             size="sm"
                                         >
-                                            <EditIcon fontSize="small" />
+                                            <MdEdit size={20} />
                                         </IconButton>
                                     </>
                                 )}

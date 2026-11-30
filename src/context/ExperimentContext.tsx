@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { getExperimentClient } from "@/lib/amplitude-experiment";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../firebase/firebaseInit";
 
 interface ExperimentContextValue {
     isLoaded: boolean;
@@ -24,11 +24,15 @@ export const ExperimentProvider = ({ children }: { children: ReactNode }) => {
     const [isLoaded, setIsLoaded] = useState(false);
 
     useEffect(() => {
+        let unsubscribe: (() => void) | undefined;
         const client = getExperimentClient();
-        return onAuthStateChanged(auth, (firebaseUser) => {
-            const experimentUser = firebaseUser?.uid ? { user_id: firebaseUser.uid } : undefined;
-            client.fetch(experimentUser).then(() => setIsLoaded(true)).catch(() => setIsLoaded(true));
+        getFirebaseAuth().then((auth) => {
+            unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+                const experimentUser = firebaseUser?.uid ? { user_id: firebaseUser.uid } : undefined;
+                client.fetch(experimentUser).then(() => setIsLoaded(true)).catch(() => setIsLoaded(true));
+            });
         });
+        return () => unsubscribe?.();
     }, []);
 
     const getFlag = (flagKey: string, fallback = "off"): string => {

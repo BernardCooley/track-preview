@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../../../firebase/firebaseInit";
 import { useAuthContext } from "../../../../Contexts/AuthContext";
 import { getUserProfile, verifyCheckout } from "@/bff/bff";
 import SubscriptionSuccessSkeleton from "@/components/skeletons/SubscriptionSuccessSkeleton";
@@ -29,37 +29,40 @@ function SubscriptionSuccess() {
 
     useEffect(() => {
         const sessionId = searchParams.get("session_id");
+        let unsubscribe: (() => void) | undefined;
 
-        const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
-            if (!firebaseUser || started.current) return;
-            started.current = true;
+        getFirebaseAuth().then((auth) => {
+            unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+                if (!firebaseUser || started.current) return;
+                started.current = true;
 
-            updateUser({
-                email: firebaseUser.email || "",
-                uid: firebaseUser.uid,
-            });
-
-            const activate = async () => {
-                if (sessionId) {
-                    try {
-                        await verifyCheckout({ sessionId });
-                    } catch {}
-                }
-
-                const profile = await getUserProfile({
-                    userId: firebaseUser.uid,
+                updateUser({
+                    email: firebaseUser.email || "",
+                    uid: firebaseUser.uid,
                 });
-                if (profile) updateUserProfile(profile);
 
-                setStatus("success");
-                track("Upgrade Completed");
-                setTimeout(() => router.replace("/explore"), 2000);
-            };
+                const activate = async () => {
+                    if (sessionId) {
+                        try {
+                            await verifyCheckout({ sessionId });
+                        } catch {}
+                    }
 
-            activate();
+                    const profile = await getUserProfile({
+                        userId: firebaseUser.uid,
+                    });
+                    if (profile) updateUserProfile(profile);
+
+                    setStatus("success");
+                    track("Upgrade Completed");
+                    setTimeout(() => router.replace("/explore"), 2000);
+                };
+
+                activate();
+            });
         });
 
-        return unsubscribe;
+        return () => unsubscribe?.();
     }, [router, searchParams, updateUser, updateUserProfile]);
 
     if (status === "polling") {

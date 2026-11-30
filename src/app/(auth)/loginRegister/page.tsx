@@ -14,7 +14,7 @@ import SignIn from "@/components/SignIn";
 import SignUp from "@/components/SignUp";
 import { useReadLocalStorage } from "usehooks-ts";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../../../firebase/firebaseInit";
 import AuthSkeleton from "@/components/skeletons/AuthSkeleton";
 
 const AuthPageContent = () => {
@@ -46,14 +46,17 @@ const AuthPageContent = () => {
     );
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
-            if (user && user.email && user.uid && user.emailVerified) {
-                router.push("/explore");
-            } else {
-                setLoading(false);
-            }
+        let unsubscribe: (() => void) | undefined;
+        getFirebaseAuth().then((auth) => {
+            unsubscribe = onAuthStateChanged(auth, (user) => {
+                if (user && user.email && user.uid && user.emailVerified) {
+                    router.push("/explore");
+                } else {
+                    setLoading(false);
+                }
+            });
         });
-        return unsubscribe;
+        return () => unsubscribe?.();
     }, [router]);
 
 

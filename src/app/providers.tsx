@@ -5,7 +5,6 @@ import { TrackContextProvider } from "../../context/TrackContext";
 import { ThemeContextProvider, useThemeContext } from "../../context/ThemeContext";
 import AllContexts from "../../Contexts/AllContexts";
 import { system } from "../../ChakraTheme";
-import "@fontsource/allerta-stencil";
 import { toaster } from "@/components/toaster";
 
 function AppShell({ children }: { children: React.ReactNode }) {

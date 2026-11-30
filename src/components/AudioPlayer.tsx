@@ -1,9 +1,6 @@
 import React, { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import { Box, Flex, IconButton, Image, Spinner, Text } from "@chakra-ui/react";
-import SkipPreviousIcon from "@mui/icons-material/SkipPrevious";
-import SkipNextIcon from "@mui/icons-material/SkipNext";
-import PlayArrowIcon from "@mui/icons-material/PlayArrow";
-import PauseIcon from "@mui/icons-material/Pause";
+import { MdSkipPrevious, MdSkipNext, MdPlayArrow, MdPause } from "react-icons/md";
 import { useTrackContext } from "../../context/TrackContext";
 
 function ProgressBar({ currentTime, duration, onSeek }: { currentTime: number; duration: number; onSeek: (time: number) => void }) {
@@ -227,7 +224,7 @@ const AudioPlayer = forwardRef<HTMLAudioElement>((_, ref) => {
                         {trackLoading === "previous" ? (
                             <Spinner size="xs" color="brand.primary" />
                         ) : (
-                            <SkipPreviousIcon style={{ fontSize: "20px" }} />
+                            <MdSkipPrevious size={20} />
                         )}
                     </IconButton>
 
@@ -240,9 +237,9 @@ const AudioPlayer = forwardRef<HTMLAudioElement>((_, ref) => {
                         onClick={togglePlay}
                     >
                         {isPlaying ? (
-                            <PauseIcon style={{ fontSize: "22px" }} />
+                            <MdPause size={22} />
                         ) : (
-                            <PlayArrowIcon style={{ fontSize: "22px" }} />
+                            <MdPlayArrow size={22} />
                         )}
                     </IconButton>
 
@@ -259,7 +256,7 @@ const AudioPlayer = forwardRef<HTMLAudioElement>((_, ref) => {
                         {trackLoading === "skip" ? (
                             <Spinner size="xs" color="brand.primary" />
                         ) : (
-                            <SkipNextIcon style={{ fontSize: "20px" }} />
+                            <MdSkipNext size={20} />
                         )}
                     </IconButton>
                 </Flex>

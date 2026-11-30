@@ -1,7 +1,7 @@
 import React from "react";
 import { Flex, Link, Text } from "@chakra-ui/react";
 import { Track } from "../../types";
-import YouTubeIcon from "@mui/icons-material/YouTube";
+import { AiFillYoutube } from "react-icons/ai";
 import { FaSpotify } from "react-icons/fa";
 
 interface Props {
@@ -13,7 +13,7 @@ const FullTrackLinks = ({ currentTrack, onLinkClicked }: Props) => {
     const links = [
         {
             url: `https://www.youtube.com/results?search_query=${currentTrack.artist}+${currentTrack.title}+${currentTrack.releaseTitle}`,
-            icon: YouTubeIcon,
+            icon: AiFillYoutube,
             title: "Youtube",
             color: "#FF0000",
         },
@@ -54,7 +54,8 @@ const FullTrackLinks = ({ currentTrack, onLinkClicked }: Props) => {
                     >
                         <Flex gap={2} alignItems="center">
                             <link.icon
-                                style={{ fontSize: "22px", color: link.color }}
+                                size={22}
+                                color={link.color}
                             />
                             <Text fontSize="sm" color="brand.textSecondary">
                                 {link.title}

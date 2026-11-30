@@ -15,8 +15,7 @@ import type { TrackContextProps } from "../../../test/types";
 import type { User as UserProfile } from "@prisma/client";
 
 vi.mock("../../../firebase/firebaseInit", () => ({
-    auth: { currentUser: null },
-    provider: {},
+    getFirebaseAuth: vi.fn(() => Promise.resolve({ currentUser: null })),
 }));
 
 const mockTrackEvent = vi.fn();

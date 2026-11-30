@@ -231,7 +231,7 @@ const config = defineConfig({
             fonts: {
                 heading: { value: "'Inter', 'Roboto', -apple-system, sans-serif" },
                 body: { value: "'Inter', 'Roboto', -apple-system, sans-serif" },
-                brand: { value: "'Allerta Stencil', 'Inter', sans-serif" },
+                brand: { value: "var(--font-brand), 'Inter', sans-serif" },
             },
             radii: {
                 card: { value: "16px" },

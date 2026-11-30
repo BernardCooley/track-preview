@@ -12,9 +12,8 @@ import {
 import { exportLibrary } from "@/bff/bff";
 import { useAuthContext } from "../../Contexts/AuthContext";
 import { toaster } from "@/components/toaster";
-import DownloadIcon from "@mui/icons-material/Download";
+import { MdDownload, MdStar } from "react-icons/md";
 import { track } from "@amplitude/unified";
-import StarIcon from "@mui/icons-material/Star";
 
 interface Props {
     requirePro: (featureName: string) => boolean;
@@ -85,7 +84,7 @@ const LibraryExportButton = ({ requirePro, isPro, variant = "icon" }: Props) => 
             _hover={{ borderColor: "brand.primary" }}
         >
             <Flex alignItems="center" gap={2}>
-                <DownloadIcon style={{ fontSize: "20px", color: "var(--chakra-colors-brand-primary)" }} />
+                <MdDownload size={20} color="var(--chakra-colors-brand-primary)" />
                 <Text fontSize="lg" fontWeight="semibold" color="brand.textPrimary">
                     Export Library
                 </Text>
@@ -99,7 +98,7 @@ const LibraryExportButton = ({ requirePro, isPro, variant = "icon" }: Props) => 
                         py={0.5}
                         gap={0.5}
                     >
-                        <StarIcon style={{ fontSize: "10px" }} />
+                        <MdStar size={10} />
                         <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                             PRO
                         </Text>
@@ -121,7 +120,7 @@ const LibraryExportButton = ({ requirePro, isPro, variant = "icon" }: Props) => 
                 aria-label="Export library"
                 onClick={handleClick}
             >
-                <DownloadIcon style={{ fontSize: "14px" }} />
+                <MdDownload size={14} />
             </IconButton>
             {!isPro && (
                 <Flex
@@ -137,7 +136,7 @@ const LibraryExportButton = ({ requirePro, isPro, variant = "icon" }: Props) => 
                     w="14px"
                     pointerEvents="none"
                 >
-                    <StarIcon style={{ fontSize: "9px" }} />
+                    <MdStar size={9} />
                 </Flex>
             )}
         </Box>

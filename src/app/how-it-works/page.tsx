@@ -1,11 +1,6 @@
 import { Box, Flex, Text } from "@chakra-ui/react";
 import BackHeader from "@/components/BackHeader";
-import LooksOneIcon from "@mui/icons-material/LooksOne";
-import LooksTwoIcon from "@mui/icons-material/LooksTwo";
-import Looks3Icon from "@mui/icons-material/Looks3";
-import LibraryMusicIcon from "@mui/icons-material/LibraryMusic";
-import TuneIcon from "@mui/icons-material/Tune";
-import QueueMusicIcon from "@mui/icons-material/QueueMusic";
+import { MdLooksOne, MdLooksTwo, MdLooks3, MdLibraryMusic, MdTune, MdQueueMusic } from "react-icons/md";
 
 const faqJsonLd = {
     "@context": "https://schema.org",
@@ -40,27 +35,27 @@ const faqJsonLd = {
 
 const steps = [
     {
-        icon: <LooksOneIcon style={{ fontSize: "24px" }} />,
+        icon: <MdLooksOne size={24} />,
         title: "Discover",
         description:
             "Browse random tracks matched to your genre and year preferences. Like the ones you enjoy, skip the rest.",
     },
     {
-        icon: <LooksTwoIcon style={{ fontSize: "24px" }} />,
+        icon: <MdLooksTwo size={24} />,
         title: "Review",
         description:
             "Liked tracks land here for a second listen. This helps you filter out impulse likes.",
         curatedOnly: true,
     },
     {
-        icon: <Looks3Icon style={{ fontSize: "24px" }} />,
+        icon: <MdLooks3 size={24} />,
         title: "Final check",
         description:
             "One last listen before a track earns a spot in your library. Only your favourites make it through.",
         curatedOnly: true,
     },
     {
-        icon: <LibraryMusicIcon style={{ fontSize: "24px" }} />,
+        icon: <MdLibraryMusic size={24} />,
         title: "Library",
         description:
             "Your personal collection of tracks that made the cut. Browse, re-listen, and find purchase links.",
@@ -151,7 +146,7 @@ const HowItWorks = () => {
                                 mt="2px"
                                 flexShrink={0}
                             >
-                                <TuneIcon style={{ fontSize: "24px" }} />
+                                <MdTune size={24} />
                             </Flex>
                             <Flex direction="column" gap={1}>
                                 <Text
@@ -185,7 +180,7 @@ const HowItWorks = () => {
                                 mt="2px"
                                 flexShrink={0}
                             >
-                                <QueueMusicIcon style={{ fontSize: "24px" }} />
+                                <MdQueueMusic size={24} />
                             </Flex>
                             <Flex direction="column" gap={1}>
                                 <Text

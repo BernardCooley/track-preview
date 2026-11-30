@@ -6,13 +6,12 @@ import {
     useDisclosure,
 } from "@chakra-ui/react";
 import React, { useCallback, useEffect } from "react";
-import MenuOpenIcon from "@mui/icons-material/MenuOpen";
-import StarIcon from "@mui/icons-material/Star";
+import { MdMenuOpen, MdStar } from "react-icons/md";
 import MenuDrawer from "./MenuDrawer";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../firebase/firebaseInit";
 import { GetCurrentUser } from "../../firebase/utils";
 import { useAuthContext } from "../../Contexts/AuthContext";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -52,6 +51,7 @@ const Header = () => {
         if (currentUser?.email && currentUser?.uid) {
             updateUser({ email: currentUser.email, uid: currentUser.uid });
         }
+        const auth = await getFirebaseAuth();
         onAuthStateChanged(auth, (firebaseUser) => {
             if (firebaseUser?.email && firebaseUser?.uid) {
                 updateUser({ email: firebaseUser.email, uid: firebaseUser.uid });
@@ -112,7 +112,7 @@ const Header = () => {
                             py={0.5}
                             gap={0.5}
                         >
-                            <StarIcon style={{ fontSize: "10px" }} />
+                            <MdStar size={10} />
                             <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                                 PRO
                             </Text>
@@ -135,7 +135,7 @@ const Header = () => {
                             _hover={{ opacity: 0.8 }}
                             transition="opacity 0.2s ease"
                         >
-                            <StarIcon style={{ fontSize: "10px" }} />
+                            <MdStar size={10} />
                             <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                                 UPGRADE
                             </Text>
@@ -147,7 +147,7 @@ const Header = () => {
                     aria-label="Open menu"
                     color="brand.textSecondary"
                 >
-                    <MenuOpenIcon fontSize="small" />
+                    <MdMenuOpen style={{ width: 24, height: 24 }} />
                 </IconButton>
                 </Flex>
             </Flex>

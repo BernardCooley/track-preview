@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Button, Text } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../../firebase/firebaseInit";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuthContext } from "../../../Contexts/AuthContext";
 import { createCheckoutSession, getUserProfile } from "@/bff/bff";
@@ -19,18 +19,23 @@ const PricingClient = ({ variant }: Props) => {
     const { userProfile, updateUserProfile } = useAuthContext();
     const { isPro } = useSubscription();
     const [loading, setLoading] = useState(false);
-    const [firebaseUser, setFirebaseUser] = useState(auth.currentUser);
+    const [firebaseUser, setFirebaseUser] = useState<import("firebase/auth").User | null>(null);
     const [profileChecked, setProfileChecked] = useState(!!userProfile);
 
     useEffect(() => {
-        return onAuthStateChanged(auth, async (user) => {
-            setFirebaseUser(user);
-            if (user?.uid && !userProfile) {
-                const profile = await getUserProfile({ userId: user.uid });
-                if (profile) updateUserProfile(profile);
-            }
-            setProfileChecked(true);
+        let unsubscribe: (() => void) | undefined;
+        getFirebaseAuth().then((auth) => {
+            setFirebaseUser(auth.currentUser);
+            unsubscribe = onAuthStateChanged(auth, async (user) => {
+                setFirebaseUser(user);
+                if (user?.uid && !userProfile) {
+                    const profile = await getUserProfile({ userId: user.uid });
+                    if (profile) updateUserProfile(profile);
+                }
+                setProfileChecked(true);
+            });
         });
+        return () => unsubscribe?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 

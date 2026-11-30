@@ -1,6 +1,4 @@
-import { initializeApp } from "firebase/app";
-import { EmailAuthProvider } from "firebase/auth";
-import { getAuth } from "firebase/auth";
+import type { Auth } from "firebase/auth";
 
 const firebaseConfig = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -9,8 +7,14 @@ const firebaseConfig = {
     appId: process.env.FIREBASE_APP_ID,
 };
 
-const app = initializeApp(firebaseConfig);
-const provider = new EmailAuthProvider();
-const auth = getAuth(app);
+let authInstance: Auth | null = null;
 
-export { provider, auth };
+export async function getFirebaseAuth(): Promise<Auth> {
+    if (!authInstance) {
+        const { initializeApp } = await import("firebase/app");
+        const { getAuth } = await import("firebase/auth");
+        const app = initializeApp(firebaseConfig);
+        authInstance = getAuth(app);
+    }
+    return authInstance;
+}

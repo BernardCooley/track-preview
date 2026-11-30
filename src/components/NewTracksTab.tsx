@@ -11,7 +11,8 @@ import {
 } from "@chakra-ui/react";
 import TrackReviewCard from "@/components/TrackReviewCard";
 import TrackCardSkeleton from "@/components/skeletons/TrackCardSkeleton";
-import RecordAnimation from "@/components/RecordAnimation";
+import dynamic from "next/dynamic";
+const RecordAnimation = dynamic(() => import("@/components/RecordAnimation"), { ssr: false });
 import { useNewTrackReview } from "@/hooks/useNewTrackReview";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { useRouter } from "next/navigation";

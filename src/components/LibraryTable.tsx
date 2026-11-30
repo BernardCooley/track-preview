@@ -13,12 +13,7 @@ import {
     Text,
 } from "@chakra-ui/react";
 import { ReviewTracks, Track } from "../../types";
-import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-import SwapVertIcon from "@mui/icons-material/SwapVert";
-import ShopIcon from "@mui/icons-material/Shop";
-import LibraryAddIcon from "@mui/icons-material/LibraryAdd";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import RemoveShoppingCartIcon from "@mui/icons-material/RemoveShoppingCart";
+import { MdKeyboardArrowUp, MdSwapVert, MdShop, MdLibraryAdd, MdCheckCircle, MdRemoveShoppingCart, MdStickyNote2, MdBarChart } from "react-icons/md";
 import TrackMenuOptions from "./TrackOptionsMenu";
 import TrackNotesDialog from "./TrackNotesDialog";
 import { getFormattedDate } from "../../utils";
@@ -27,9 +22,7 @@ import { useTrackContext } from "../../context/TrackContext";
 import { useLibraryParams } from "@/hooks/useLibraryParams";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuthContext } from "../../Contexts/AuthContext";
-import NoteIcon from "@mui/icons-material/StickyNote2Outlined";
 import UpgradePrompt from "./UpgradePrompt";
-import BarChartIcon from "@mui/icons-material/BarChart";
 import GenreModal from "./GenreModal";
 import SpotifyExportButton from "./SpotifyExportButton";
 import LibraryStats from "./LibraryStats";
@@ -354,7 +347,7 @@ const LibraryTable = ({
                     cursor="pointer"
                     position="relative"
                 >
-                    <ShopIcon fontSize="inherit" />
+                    <MdShop size="1em" />
                     {track.purchased && (
                         <Box
                             position="absolute"
@@ -369,7 +362,7 @@ const LibraryTable = ({
                             alignItems="center"
                             justifyContent="center"
                         >
-                            <CheckCircleIcon style={{ fontSize: "10px" }} />
+                            <MdCheckCircle size={10} />
                         </Box>
                     )}
                 </IconButton>
@@ -405,7 +398,7 @@ const LibraryTable = ({
                         size="sm"
                         disabled
                     >
-                        <CheckCircleIcon fontSize="inherit" />
+                        <MdCheckCircle size="1em" />
                     </IconButton>
                 </Flex>
             );
@@ -426,7 +419,7 @@ const LibraryTable = ({
                     loading={isAdding}
                     _hover={{ color: "brand.primary" }}
                 >
-                    <LibraryAddIcon fontSize="inherit" />
+                    <MdLibraryAdd size="1em" />
                 </IconButton>
             </Flex>
         );
@@ -501,7 +494,7 @@ const LibraryTable = ({
                         disabled={!hasBoughtTracks}
                         opacity={hasBoughtTracks ? 1 : 0.4}
                     >
-                        <RemoveShoppingCartIcon style={{ fontSize: "14px" }} />
+                        <MdRemoveShoppingCart size={14} />
                     </Button>
 
                     <Menu.Root>
@@ -516,7 +509,7 @@ const LibraryTable = ({
                                 fontSize="xs"
                                 aria-label="Sort"
                             >
-                                <SwapVertIcon style={{ fontSize: "16px" }} />
+                                <MdSwapVert size={16} />
                                 {activeSortField && (
                                     <Text textTransform="capitalize">
                                         {activeSortField === "purchased" ? "Bought" : activeSortField} ({activeSortDirection === "asc" ? "A-Z" : "Z-A"})
@@ -561,7 +554,7 @@ const LibraryTable = ({
                                                         transform={activeSortDirection === "asc" ? "" : "rotate(180deg)"}
                                                         transition="transform 0.2s ease"
                                                     >
-                                                        <KeyboardArrowUpIcon style={{ fontSize: "16px" }} />
+                                                        <MdKeyboardArrowUp size={16} />
                                                     </Box>
                                                 )}
                                             </Flex>
@@ -602,7 +595,7 @@ const LibraryTable = ({
                             aria-label="Library stats"
                             onClick={() => setShowStats((v) => !v)}
                         >
-                            <BarChartIcon style={{ fontSize: "16px" }} />
+                            <MdBarChart size={16} />
                         </IconButton>
                         <SpotifyExportButton requirePro={requirePro} isPro={isPro} />
                     </Flex>
@@ -672,7 +665,7 @@ const LibraryTable = ({
                                             </Text>
                                             {track.notes && (
                                                 <Box color="brand.primary" flexShrink={0}>
-                                                    <NoteIcon style={{ fontSize: "14px" }} />
+                                                    <MdStickyNote2 size={14} />
                                                 </Box>
                                             )}
                                         </Flex>
@@ -764,7 +757,7 @@ const LibraryTable = ({
                                             </Text>
                                             {track.notes && (
                                                 <Box color="brand.primary" flexShrink={0}>
-                                                    <NoteIcon style={{ fontSize: "12px" }} />
+                                                    <MdStickyNote2 size={12} />
                                                 </Box>
                                             )}
                                         </Flex>

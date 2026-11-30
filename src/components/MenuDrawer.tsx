@@ -8,11 +8,10 @@ import {
 } from "@chakra-ui/react";
 import { usePathname } from "next/navigation";
 import MenuDrawerItem from "./MenuDrawerItem";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import { MdOpenInNew, MdStar } from "react-icons/md";
 import { useAuthContext } from "../../Contexts/AuthContext";
 import { useSubscription } from "@/hooks/useSubscription";
 import UpgradePrompt from "./UpgradePrompt";
-import StarIcon from "@mui/icons-material/Star";
 
 interface Props {
     isOpen: boolean;
@@ -87,7 +86,7 @@ const MenuDrawer = ({ isOpen, onClose }: Props) => {
                                         py={0.5}
                                         gap={0.5}
                                     >
-                                        <StarIcon style={{ fontSize: "10px" }} />
+                                        <MdStar size={10} />
                                         <Text fontSize="2xs" fontWeight="bold" lineHeight="1">
                                             PRO
                                         </Text>
@@ -146,7 +145,7 @@ const MenuDrawer = ({ isOpen, onClose }: Props) => {
                                     _hover={{ opacity: 0.85 }}
                                     onClick={() => requirePro("Upgrade")}
                                 >
-                                    <StarIcon style={{ fontSize: "16px" }} />
+                                    <MdStar size={16} />
                                     <Text>Upgrade to Pro</Text>
                                 </Flex>
                             </>
@@ -160,7 +159,7 @@ const MenuDrawer = ({ isOpen, onClose }: Props) => {
                             pathname={pathname}
                             linkText="Contact"
                             href="mailto:info@phoniquest.com"
-                            icon={<OpenInNewIcon style={{ fontSize: "16px" }} />}
+                            icon={<MdOpenInNew size={16} />}
                         />
                     </Drawer.Footer>
                 </Drawer.Content>

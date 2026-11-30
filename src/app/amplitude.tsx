@@ -19,11 +19,18 @@ export default function Amplitude() {
 
     useEffect(() => {
         if (!isProduction && !hasAnalyticsCookie()) return;
-        initAll(getAmplitudeApiKey(), {
-            serverZone: "EU",
-            analytics: { autocapture: false },
-            sessionReplay: { sampleRate: 1 },
-        });
+        const init = () => {
+            initAll(getAmplitudeApiKey(), {
+                serverZone: "EU",
+                analytics: { autocapture: false },
+                sessionReplay: { sampleRate: 0.1 },
+            });
+        };
+        if (typeof requestIdleCallback !== "undefined") {
+            requestIdleCallback(init);
+        } else {
+            setTimeout(init, 2000);
+        }
     }, []);
 
     useEffect(() => {

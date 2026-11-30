@@ -7,7 +7,6 @@ import { render } from "../../../test/test-utils";
 import SignUp from "../SignUp";
 import { RegisterUser } from "../../../firebase/utils";
 import { sendVerificationEmail, createUser } from "@/bff/bff";
-import { auth } from "../../../firebase/firebaseInit";
 import type { UserCredential, User as FirebaseUser } from "firebase/auth";
 import { http, HttpResponse } from "msw";
 import { server } from "../../../test/mocks/server";
@@ -54,7 +53,6 @@ const fillAndSubmitForm = async (
 describe("SignUp", () => {
     beforeEach(() => {
         vi.clearAllMocks();
-        Object.defineProperty(auth, "currentUser", { value: null, writable: true });
     });
 
     it("renders email, password, and confirm password fields", () => {

@@ -286,7 +286,7 @@ describe("Pro feature gating", () => {
 
             const menuButtons = screen.getAllByRole("button", { name: "" });
             const optionsButton = menuButtons.find(
-                (btn) => btn.querySelector("[data-testid='MoreHorizIcon']")
+                (btn) => btn.querySelector("svg")
             );
             expect(optionsButton).toBeDefined();
             await user.click(optionsButton!);
@@ -304,7 +304,7 @@ describe("Pro feature gating", () => {
 
             const menuButtons = screen.getAllByRole("button", { name: "" });
             const optionsButton = menuButtons.find(
-                (btn) => btn.querySelector("[data-testid='MoreHorizIcon']")
+                (btn) => btn.querySelector("svg")
             );
             expect(optionsButton).toBeDefined();
             await user.click(optionsButton!);
@@ -336,7 +336,7 @@ describe("Pro feature gating", () => {
 
             const menuButtons = screen.getAllByRole("button", { name: "" });
             const optionsButton = menuButtons.find(
-                (btn) => btn.querySelector("[data-testid='MoreHorizIcon']")
+                (btn) => btn.querySelector("svg")
             );
             await user.click(optionsButton!);
 
@@ -517,7 +517,7 @@ describe("Pro feature gating", () => {
 
             const menuButtons = screen.getAllByRole("button", { name: "" });
             const optionsButton = menuButtons.find(
-                (btn) => btn.querySelector("[data-testid='MoreHorizIcon']")
+                (btn) => btn.querySelector("svg")
             );
             await user.click(optionsButton!);
 
@@ -532,7 +532,7 @@ describe("Pro feature gating", () => {
 
             const menuButtons = screen.getAllByRole("button", { name: "" });
             const optionsButton = menuButtons.find(
-                (btn) => btn.querySelector("[data-testid='MoreHorizIcon']")
+                (btn) => btn.querySelector("svg")
             );
             await user.click(optionsButton!);
             await user.click(screen.getByText("Add note"));
@@ -556,7 +556,7 @@ describe("Pro feature gating", () => {
 
             const menuButtons = screen.getAllByRole("button", { name: "" });
             const optionsButton = menuButtons.find(
-                (btn) => btn.querySelector("[data-testid='MoreHorizIcon']")
+                (btn) => btn.querySelector("svg")
             );
             await user.click(optionsButton!);
 
@@ -581,7 +581,7 @@ describe("Pro feature gating", () => {
 
             const menuButtons = screen.getAllByRole("button", { name: "" });
             const optionsButton = menuButtons.find(
-                (btn) => btn.querySelector("[data-testid='MoreHorizIcon']")
+                (btn) => btn.querySelector("svg")
             );
             await user.click(optionsButton!);
             await user.click(screen.getByText("View note"));
@@ -597,7 +597,7 @@ describe("Pro feature gating", () => {
 
             const menuButtons = screen.getAllByRole("button", { name: "" });
             const optionsButton = menuButtons.find(
-                (btn) => btn.querySelector("[data-testid='MoreHorizIcon']")
+                (btn) => btn.querySelector("svg")
             );
             await user.click(optionsButton!);
 
