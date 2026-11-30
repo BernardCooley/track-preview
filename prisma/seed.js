@@ -22,18 +22,26 @@ function shuffle(arr) {
 }
 
 async function main() {
-    const existing = await prisma.user.findFirst({
-        where: { firebaseId: "b5dBBCVeiYUP0armJWHPnh9bDjf2" },
-    });
-    if (!existing) {
-        await prisma.user.create({
-            data: {
-                id: "b5dBBCVeiYUP0armJWHPnh9bDjf2",
-                firebaseId: "b5dBBCVeiYUP0armJWHPnh9bDjf2",
-            },
+    const seedUsers = [
+        { firebaseId: "nWDEiOWsMVQ7qOFVLzrZvGrEqdN2", email: "bernardcooley@gmail.com" },
+        { firebaseId: "TafQahyEd9dKgd68oaPcYY2jSFF3", email: "info@phoniquest.com" },
+    ];
+
+    for (const user of seedUsers) {
+        const existing = await prisma.user.findFirst({
+            where: { firebaseId: user.firebaseId },
         });
+        if (!existing) {
+            await prisma.user.create({
+                data: {
+                    id: user.firebaseId,
+                    firebaseId: user.firebaseId,
+                    email: user.email,
+                },
+            });
+        }
+        console.log(`Seeded user ${user.email} (${user.firebaseId})`);
     }
-    console.log("Seeded user with Firebase ID b5dBBCVeiYUP0armJWHPnh9bDjf2");
 
     const genreBuckets = {};
     let totalFiles = 0;

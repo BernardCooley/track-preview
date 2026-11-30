@@ -52,3 +52,5 @@ amplifyconfiguration*
 
 # lighthouse
 .lighthouseci
+lighthouse/history.json
+lighthouse/history.html

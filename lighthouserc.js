@@ -4,10 +4,17 @@ module.exports = {
             startServerCommand: "npm run start",
             startServerReadyPattern: "Ready in",
             startServerReadyTimeout: 30000,
+            puppeteerScript: "./lighthouse/auth-script.js",
             url: [
                 "http://localhost:3000/",
                 "http://localhost:3000/how-it-works",
                 "http://localhost:3000/pricing",
+                "http://localhost:3000/explore?reviewStep=1",
+                "http://localhost:3000/explore?reviewStep=4",
+                "http://localhost:3000/new-tracks",
+                "http://localhost:3000/settings",
+                "http://localhost:3000/account",
+                "http://localhost:3000/history",
             ],
             numberOfRuns: 1,
             settings: {
