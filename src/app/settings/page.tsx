@@ -1,7 +1,8 @@
 "use client";
 import BackHeader from "@/components/BackHeader";
 import AuthGuard from "@/components/AuthGuard";
-import GenreModal from "@/components/GenreModal";
+import dynamic from "next/dynamic";
+const GenreModal = dynamic(() => import("@/components/GenreModal"), { ssr: false });
 import UpgradePrompt from "@/components/UpgradePrompt";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuthContext } from "../../../Contexts/AuthContext";
@@ -17,7 +18,7 @@ import TuneIcon from "@mui/icons-material/Tune";
 import EmailIcon from "@mui/icons-material/Email";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
-import LibraryExportButton from "@/components/LibraryExportButton";
+const LibraryExportButton = dynamic(() => import("@/components/LibraryExportButton"), { ssr: false });
 import SettingsSkeleton from "@/components/skeletons/SettingsSkeleton";
 import { useThemeContext } from "../../../context/ThemeContext";
 import { useTrackContext } from "../../../context/TrackContext";

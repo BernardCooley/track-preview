@@ -11,7 +11,8 @@ import {
 } from "@chakra-ui/react";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
-import AudioPlayer from "@/components/AudioPlayer";
+import dynamic from "next/dynamic";
+const AudioPlayer = dynamic(() => import("@/components/AudioPlayer"), { ssr: false });
 import { useRouter, useSearchParams } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
 import Library from "@/components/Library";

@@ -104,7 +104,7 @@ describe("Settings page", () => {
             });
 
             await user.click(screen.getByText("Choose genres"));
-            await user.click(screen.getByText("Techno"));
+            await user.click(await screen.findByText("Techno"));
             await user.click(screen.getByText("Apply"));
 
             await waitFor(() => {
@@ -125,7 +125,7 @@ describe("Settings page", () => {
             });
 
             await user.click(screen.getByText("Edit genres"));
-            await user.click(screen.getByText("All genres"));
+            await user.click(await screen.findByText("All genres"));
             await user.click(screen.getByText("Apply"));
 
             await waitFor(() => {
