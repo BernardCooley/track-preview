@@ -1,9 +1,16 @@
 import "./styles/globals.css";
 import type { Metadata, Viewport } from "next";
+import { Allerta_Stencil } from "next/font/google";
 import { SerwistProvider } from "@serwist/turbopack/react";
-import dynamic from "next/dynamic";
 import { Providers } from "./providers";
-const Amplitude = dynamic(() => import("./amplitude"), { ssr: false });
+import AmplitudeLoader from "./AmplitudeLoader";
+
+const allertaStencil = Allerta_Stencil({
+    weight: "400",
+    subsets: ["latin"],
+    display: "swap",
+    variable: "--font-brand",
+});
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.phoniquest.com"),
@@ -67,11 +74,11 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="en">
+        <html lang="en" className={allertaStencil.variable}>
             <body>
                 <SerwistProvider swUrl="/serwist/sw.js">
                     <Providers>
-                        <Amplitude />
+                        <AmplitudeLoader />
                         {children}
                     </Providers>
                 </SerwistProvider>
