@@ -49,3 +49,6 @@ amplifyconfiguration*
 
 /scraping_tracks
 .env*
+
+# lighthouse
+.lighthouseci
