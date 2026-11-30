@@ -82,7 +82,7 @@ describe("spotify/callback", () => {
     beforeEach(() => {
         vi.clearAllMocks();
         process.env.NEXT_PUBLIC_SPOTIFY_CLIENT_ID = "test-client-id";
-        process.env.NEXT_PUBLIC_SPOTIFY_SECRET = "test-secret";
+        process.env.SPOTIFY_SECRET = "test-secret";
         process.env.NEXT_PUBLIC_APP_URL = "http://localhost:3000";
     });
 

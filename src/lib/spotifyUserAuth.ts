@@ -37,7 +37,7 @@ export async function getValidSpotifyToken(
     }
 
     const clientId = process.env.NEXT_PUBLIC_SPOTIFY_CLIENT_ID;
-    const clientSecret = process.env.NEXT_PUBLIC_SPOTIFY_SECRET;
+    const clientSecret = process.env.SPOTIFY_SECRET;
 
     const tokenResponse = await fetch(
         "https://accounts.spotify.com/api/token",

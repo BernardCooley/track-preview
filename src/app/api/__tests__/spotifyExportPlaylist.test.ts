@@ -63,7 +63,7 @@ describe("spotify/export-playlist", () => {
     beforeEach(() => {
         vi.clearAllMocks();
         process.env.NEXT_PUBLIC_SPOTIFY_CLIENT_ID = "test-client-id";
-        process.env.NEXT_PUBLIC_SPOTIFY_SECRET = "test-secret";
+        process.env.SPOTIFY_SECRET = "test-secret";
     });
 
     it("returns 401 when Spotify is not connected", async () => {

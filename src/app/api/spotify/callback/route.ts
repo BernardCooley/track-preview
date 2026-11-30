@@ -29,7 +29,7 @@ export async function POST(req: Request) {
         }
 
         const clientId = process.env.NEXT_PUBLIC_SPOTIFY_CLIENT_ID;
-        const clientSecret = process.env.NEXT_PUBLIC_SPOTIFY_SECRET;
+        const clientSecret = process.env.SPOTIFY_SECRET;
         const redirectUri = `${process.env.NEXT_PUBLIC_APP_URL}/spotify/callback`;
 
         const tokenResponse = await fetch(
