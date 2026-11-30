@@ -1,8 +1,9 @@
 import "./styles/globals.css";
 import type { Metadata, Viewport } from "next";
 import { SerwistProvider } from "@serwist/turbopack/react";
+import dynamic from "next/dynamic";
 import { Providers } from "./providers";
-import Amplitude from "./amplitude";
+const Amplitude = dynamic(() => import("./amplitude"), { ssr: false });
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://www.phoniquest.com"),
