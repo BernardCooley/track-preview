@@ -33,6 +33,14 @@ export async function POST(req: Request) {
                 where: { id: user.id },
                 data: { stripeCustomerId },
             });
+        } else {
+            const customer = await getStripe().customers.retrieve(stripeCustomerId);
+            if (customer.deleted || customer.metadata?.firebaseId !== userId) {
+                return NextResponse.json(
+                    { error: "Stripe customer mismatch" },
+                    { status: 403 }
+                );
+            }
         }
 
         const session = await getStripe().checkout.sessions.create({

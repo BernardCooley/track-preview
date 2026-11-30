@@ -21,6 +21,14 @@ export async function POST(req: Request) {
             );
         }
 
+        const customer = await getStripe().customers.retrieve(user.stripeCustomerId);
+        if (customer.deleted || customer.metadata?.firebaseId !== userId) {
+            return NextResponse.json(
+                { error: "Stripe customer mismatch" },
+                { status: 403 }
+            );
+        }
+
         const session = await getStripe().billingPortal.sessions.create({
             customer: user.stripeCustomerId,
             return_url: `${process.env.NEXT_PUBLIC_APP_URL}/account`,

@@ -2,13 +2,23 @@ import prisma from "@/lib/prisma";
 import getStripe from "@/lib/stripe";
 import { NextResponse } from "next/server";
 import { verifyAuth, isAuthError } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 const REFUND_WINDOW_DAYS = 14;
+const REFUND_RATE_LIMIT = 3;
+const REFUND_RATE_WINDOW_MS = 60 * 60 * 1000;
 
 export async function POST(req: Request) {
     const authResult = await verifyAuth(req);
     if (isAuthError(authResult)) return authResult;
     const userId = authResult.uid;
+
+    if (!checkRateLimit(`refund:${userId}`, REFUND_RATE_LIMIT, REFUND_RATE_WINDOW_MS)) {
+        return NextResponse.json(
+            { error: "Too many refund requests. Please try again later." },
+            { status: 429 }
+        );
+    }
 
     try {
 
@@ -28,6 +38,16 @@ export async function POST(req: Request) {
                 { error: "No active Pro subscription" },
                 { status: 400 }
             );
+        }
+
+        if (user.stripeCustomerId) {
+            const customer = await getStripe().customers.retrieve(user.stripeCustomerId);
+            if (customer.deleted || customer.metadata?.firebaseId !== userId) {
+                return NextResponse.json(
+                    { error: "Stripe customer mismatch" },
+                    { status: 403 }
+                );
+            }
         }
 
         if (!user.subscriptionStartedAt) {

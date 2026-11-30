@@ -18,6 +18,16 @@ export async function POST(req: Request) {
             return NextResponse.json({ status: "no_subscription" });
         }
 
+        if (user.stripeCustomerId) {
+            const customer = await getStripe().customers.retrieve(user.stripeCustomerId);
+            if (customer.deleted || customer.metadata?.firebaseId !== userId) {
+                return NextResponse.json(
+                    { error: "Stripe customer mismatch" },
+                    { status: 403 }
+                );
+            }
+        }
+
         let subscription;
 
         if (user.stripeCustomerId) {
