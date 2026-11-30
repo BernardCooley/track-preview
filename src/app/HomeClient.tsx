@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../firebase/firebaseInit";
 import HomeSkeleton from "@/components/skeletons/HomeSkeleton";
 
 export default function HomeClient({
@@ -18,14 +18,17 @@ export default function HomeClient({
     const router = useRouter();
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
-            if (user && user.uid) {
-                router.push("/explore");
-            } else {
-                setLoading(false);
-            }
+        let unsubscribe: (() => void) | undefined;
+        getFirebaseAuth().then((auth) => {
+            unsubscribe = onAuthStateChanged(auth, (user) => {
+                if (user && user.uid) {
+                    router.push("/explore");
+                } else {
+                    setLoading(false);
+                }
+            });
         });
-        return unsubscribe;
+        return () => unsubscribe?.();
     }, [router]);
 
     return (

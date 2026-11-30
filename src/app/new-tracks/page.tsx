@@ -11,7 +11,7 @@ import {
     VStack,
 } from "@chakra-ui/react";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../../firebase/firebaseInit";
 import { getUserProfile } from "@/bff/bff";
 import { useAuthContext } from "../../../Contexts/AuthContext";
 import AuthGuard from "@/components/AuthGuard";
@@ -52,17 +52,20 @@ function NewTracksContent() {
     const animationDuration = 0.9;
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-            if (firebaseUser?.uid) {
-                updateUser({ email: firebaseUser.email || "", uid: firebaseUser.uid });
-                const profile = await getUserProfile({ userId: firebaseUser.uid });
-                if (profile) {
-                    updateUserProfile(profile);
+        let unsubscribe: (() => void) | undefined;
+        getFirebaseAuth().then((auth) => {
+            unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+                if (firebaseUser?.uid) {
+                    updateUser({ email: firebaseUser.email || "", uid: firebaseUser.uid });
+                    const profile = await getUserProfile({ userId: firebaseUser.uid });
+                    if (profile) {
+                        updateUserProfile(profile);
+                    }
+                    setProfileLoaded(true);
                 }
-                setProfileLoaded(true);
-            }
+            });
         });
-        return unsubscribe;
+        return () => unsubscribe?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 

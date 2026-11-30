@@ -12,7 +12,7 @@ import type { User as FirebaseUser } from "firebase/auth";
 import { useSubscription } from "@/hooks/useSubscription";
 
 vi.mock("../../../../firebase/firebaseInit", () => ({
-    auth: {
+    getFirebaseAuth: vi.fn(() => Promise.resolve({
         currentUser: {
             uid: "test-123",
             email: "user@example.com",
@@ -20,8 +20,7 @@ vi.mock("../../../../firebase/firebaseInit", () => ({
             isAnonymous: false,
             reload: vi.fn(() => Promise.resolve()),
         },
-    },
-    provider: {},
+    })),
 }));
 
 vi.mock("../../../../firebase/utils", () => ({

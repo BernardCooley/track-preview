@@ -12,7 +12,7 @@ import { Box, Button, Dialog, Flex, Heading, Switch, Text } from "@chakra-ui/rea
 import React, { useEffect, useState } from "react";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../../firebase/firebaseInit";
 import { MdStar, MdTune, MdEmail, MdLightMode, MdDarkMode } from "react-icons/md";
 const LibraryExportButton = dynamic(() => import("@/components/LibraryExportButton"), { ssr: false });
 import SettingsSkeleton from "@/components/skeletons/SettingsSkeleton";
@@ -56,25 +56,28 @@ const SettingsContent = () => {
     }, [userProfile?.genreAlerts, userProfile?.genreAlertFrequency, userProfile?.genreEmailsEnabled]);
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-            if (firebaseUser?.uid && firebaseUser.email) {
-                updateUser({ email: firebaseUser.email, uid: firebaseUser.uid });
-                const profile = await getUserProfile({ userId: firebaseUser.uid });
-                if (profile) {
-                    updateUserProfile(profile);
-                    const needsEmailSync = profile.email !== firebaseUser.email;
+        let unsubscribe: (() => void) | undefined;
+        getFirebaseAuth().then((auth) => {
+            unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+                if (firebaseUser?.uid && firebaseUser.email) {
+                    updateUser({ email: firebaseUser.email, uid: firebaseUser.uid });
+                    const profile = await getUserProfile({ userId: firebaseUser.uid });
+                    if (profile) {
+                        updateUserProfile(profile);
+                        const needsEmailSync = profile.email !== firebaseUser.email;
 
-                    if (needsEmailSync) {
-                        const updated = await mutateUserProfile({
-                            userId: firebaseUser.uid,
-                            email: firebaseUser.email,
-                        });
-                        updateUserProfile(updated);
+                        if (needsEmailSync) {
+                            const updated = await mutateUserProfile({
+                                userId: firebaseUser.uid,
+                                email: firebaseUser.email,
+                            });
+                            updateUserProfile(updated);
+                        }
                     }
                 }
-            }
+            });
         });
-        return unsubscribe;
+        return () => unsubscribe?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 

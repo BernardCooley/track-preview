@@ -29,7 +29,7 @@ import {
     onAuthStateChanged,
     User as UserAccount,
 } from "firebase/auth";
-import { auth } from "../../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../../firebase/firebaseInit";
 import { User } from "../../../types";
 import { TextInput } from "@/components/TextInput";
 import AuthGuard from "@/components/AuthGuard";
@@ -83,6 +83,7 @@ const Settings = () => {
     );
 
     const isUserLoggedIn = useCallback(async () => {
+        const auth = await getFirebaseAuth();
         onAuthStateChanged(auth, async (user) => {
             if (user) {
                 await user.reload();

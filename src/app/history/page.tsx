@@ -16,7 +16,7 @@ import {
 import { MdSearch, MdClose, MdLibraryAdd, MdCheckCircle } from "react-icons/md";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../../firebase/firebaseInit";
 import AuthGuard from "@/components/AuthGuard";
 import BackHeader from "@/components/BackHeader";
 import HistorySkeleton from "@/components/skeletons/HistorySkeleton";
@@ -105,16 +105,19 @@ function HistoryContent() {
     }, [user?.uid]);
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
-            if (fbUser?.uid) {
-                updateUser({ email: fbUser.email || "", uid: fbUser.uid });
-                if (!userProfile) {
-                    const profile = await getUserProfile({ userId: fbUser.uid });
-                    if (profile) updateUserProfile(profile);
+        let unsubscribe: (() => void) | undefined;
+        getFirebaseAuth().then((auth) => {
+            unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
+                if (fbUser?.uid) {
+                    updateUser({ email: fbUser.email || "", uid: fbUser.uid });
+                    if (!userProfile) {
+                        const profile = await getUserProfile({ userId: fbUser.uid });
+                        if (profile) updateUserProfile(profile);
+                    }
                 }
-            }
+            });
         });
-        return unsubscribe;
+        return () => unsubscribe?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 

@@ -19,7 +19,7 @@ import { toaster } from "@/components/toaster";
 import { MdVisibility, MdVisibilityOff } from "react-icons/md";
 import { LoginUser } from "../../firebase/utils";
 import { signOut } from "firebase/auth";
-import { auth } from "../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../firebase/firebaseInit";
 import { useLocalStorage } from "usehooks-ts";
 import { sendVerificationEmail } from "@/bff/bff";
 
@@ -90,6 +90,7 @@ const SignIn = () => {
                 setHasPreviouslyLoggedIn(true);
             } else {
                 const email = user?.user.email;
+                const auth = await getFirebaseAuth();
                 await signOut(auth);
                 setUnverifiedEmail(email || null);
                 setAuthError(

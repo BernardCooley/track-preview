@@ -11,7 +11,7 @@ import MenuDrawer from "./MenuDrawer";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../firebase/firebaseInit";
 import { GetCurrentUser } from "../../firebase/utils";
 import { useAuthContext } from "../../Contexts/AuthContext";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -51,6 +51,7 @@ const Header = () => {
         if (currentUser?.email && currentUser?.uid) {
             updateUser({ email: currentUser.email, uid: currentUser.uid });
         }
+        const auth = await getFirebaseAuth();
         onAuthStateChanged(auth, (firebaseUser) => {
             if (firebaseUser?.email && firebaseUser?.uid) {
                 updateUser({ email: firebaseUser.email, uid: firebaseUser.uid });

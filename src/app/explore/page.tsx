@@ -23,7 +23,7 @@ import { useTrackContext } from "../../../context/TrackContext";
 import { useAuthContext } from "../../../Contexts/AuthContext";
 import { GetCurrentUser } from "../../../firebase/utils";
 import AuthGuard from "@/components/AuthGuard";
-import { auth } from "../../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../../firebase/firebaseInit";
 import ExploreSkeleton from "@/components/skeletons/ExploreSkeleton";
 import TrackReview from "@/components/TrackReview";
 import { MdLooksOne, MdLooksTwo, MdLooks3, MdLibraryMusic, MdFiberNew, MdMenuOpen, MdStar } from "react-icons/md";
@@ -96,6 +96,8 @@ function ExploreContent() {
     }, [user]);
 
     useEffect(() => {
+        let unsubscribe: (() => void) | undefined;
+
         (async () => {
             const user = await GetCurrentUser();
             if (user?.uid) {
@@ -103,19 +105,21 @@ function ExploreContent() {
             }
         })();
 
-        const unsubscribe = onAuthStateChanged(auth, async (user) => {
-            if (user && user.uid && user.emailVerified) {
-                updateUser({ email: user.email || "", uid: user.uid });
-                const params = new URLSearchParams(searchParams?.toString() || "");
-                if (!params.has("reviewStep")) params.set("reviewStep", "1");
-                return router.push(`/explore/?${params.toString()}`);
-            } else if (user && user.uid && user.email && !user.emailVerified) {
-                return router.push("/loginRegister?login=true&verifyEmail=true");
-            } else {
-                return router.push("/");
-            }
+        getFirebaseAuth().then((auth) => {
+            unsubscribe = onAuthStateChanged(auth, async (user) => {
+                if (user && user.uid && user.emailVerified) {
+                    updateUser({ email: user.email || "", uid: user.uid });
+                    const params = new URLSearchParams(searchParams?.toString() || "");
+                    if (!params.has("reviewStep")) params.set("reviewStep", "1");
+                    return router.push(`/explore/?${params.toString()}`);
+                } else if (user && user.uid && user.email && !user.emailVerified) {
+                    return router.push("/loginRegister?login=true&verifyEmail=true");
+                } else {
+                    return router.push("/");
+                }
+            });
         });
-        return unsubscribe;
+        return () => unsubscribe?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [router]);
 

@@ -10,7 +10,7 @@ import {
     Text,
 } from "@chakra-ui/react";
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "../../../firebase/firebaseInit";
+import { getFirebaseAuth } from "../../../firebase/firebaseInit";
 import BackHeader from "@/components/BackHeader";
 import { useRouter } from "next/navigation";
 import ExploreSkeleton from "@/components/skeletons/ExploreSkeleton";
@@ -124,21 +124,24 @@ const AdminPage = () => {
     const [analyticsOverride, setAnalyticsOverride] = useState(false);
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, async (user) => {
-            if (user && ADMIN_UIDS.includes(user.uid)) {
-                setAuthorized(true);
-                setCountry(getCountryCookie());
-                setSubscription(getSubscriptionCookie());
-                setThresholdOverride(getThresholdCookie());
-                setAnalyticsOverride(getAnalyticsCookie());
-                const profile = await getUserProfile({ userId: user.uid });
-                if (profile) updateUserProfile(profile);
-            } else {
-                router.replace("/");
-            }
-            setChecked(true);
+        let unsubscribe: (() => void) | undefined;
+        getFirebaseAuth().then((auth) => {
+            unsubscribe = onAuthStateChanged(auth, async (user) => {
+                if (user && ADMIN_UIDS.includes(user.uid)) {
+                    setAuthorized(true);
+                    setCountry(getCountryCookie());
+                    setSubscription(getSubscriptionCookie());
+                    setThresholdOverride(getThresholdCookie());
+                    setAnalyticsOverride(getAnalyticsCookie());
+                    const profile = await getUserProfile({ userId: user.uid });
+                    if (profile) updateUserProfile(profile);
+                } else {
+                    router.replace("/");
+                }
+                setChecked(true);
+            });
         });
-        return unsubscribe;
+        return () => unsubscribe?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [router]);
 

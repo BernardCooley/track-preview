@@ -8,8 +8,7 @@ import { sendPasswordResetEmail } from "@/bff/bff";
 import { mockRouter } from "../../../../test/mocks/navigation";
 
 vi.mock("../../../../firebase/firebaseInit", () => ({
-    auth: { currentUser: null },
-    provider: {},
+    getFirebaseAuth: vi.fn(() => Promise.resolve({ currentUser: null })),
 }));
 
 vi.mock("../../../../firebase/utils", () => ({
