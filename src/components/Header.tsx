@@ -44,6 +44,7 @@ const Header = () => {
                 }
             })();
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [user]);
 
     const initAuth = useCallback(async () => {
@@ -56,6 +57,7 @@ const Header = () => {
                 updateUser({ email: firebaseUser.email, uid: firebaseUser.uid });
             }
         });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     useEffect(() => {

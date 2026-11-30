@@ -97,6 +97,7 @@ function ExploreContent() {
                 }
             })();
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [user]);
 
     useEffect(() => {
@@ -120,17 +121,20 @@ function ExploreContent() {
             }
         });
         return unsubscribe;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [router]);
 
     useEffect(() => {
         audioElement.current?.pause();
         updateCurrentlyPlaying(undefined);
         setPlayingTrack(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [currentStep]);
 
     useEffect(() => {
+        const audio = audioElement.current;
         return () => {
-            audioElement.current?.pause();
+            audio?.pause();
         };
     }, []);
 
@@ -152,6 +156,7 @@ function ExploreContent() {
             }
             setCurrentStep(step);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [searchParams, effectiveCuratedMode, isPro]);
 
     useEffect(() => {

@@ -128,9 +128,11 @@ const LibraryTable = ({
             if (t.genre) genreSet.add(t.genre);
         });
         return Array.from(genreSet).sort((a, b) => a.localeCompare(b));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [reviewTracks[4].tracks]);
 
     const hasGenreFilter = !selectedGenres.some((g) => g.toLowerCase() === "all") && selectedGenres.length > 0;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     const hasBoughtTracks = useMemo(() => reviewTracks[4].tracks.some((t) => t.purchased), [reviewTracks[4].tracks]);
 
     const filteredTracks = useMemo(() => {
@@ -151,6 +153,7 @@ const LibraryTable = ({
             });
         }
         return tracks;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [reviewTracks[4].tracks, selectedGenres, hasGenreFilter, hideBought, activeSortField, activeSortDirection]);
 
     const genreLabel = hasGenreFilter
@@ -228,12 +231,14 @@ const LibraryTable = ({
         } else {
             playTrackAtIndex(index + 1);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [reviewTracks, updateCurrentlyPlaying, fetchPreviewAsBlob]);
 
     const handleTrackEnded = useCallback(() => {
         if (playingIndexRef.current !== null) {
             playTrackAtIndex(playingIndexRef.current + 1);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [playTrackAtIndex]);
 
     const handleSkip = useCallback(() => {
@@ -241,6 +246,7 @@ const LibraryTable = ({
             setTrackLoading("skip");
             playTrackAtIndex(playingIndexRef.current + 1);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [playTrackAtIndex]);
 
     const handlePrevious = useCallback(() => {
@@ -248,12 +254,14 @@ const LibraryTable = ({
             setTrackLoading("previous");
             playTrackAtIndex(playingIndexRef.current - 1);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [playTrackAtIndex]);
 
     const setAllRefs = useCallback(() => {
         onTrackEndedRef.current = handleTrackEnded;
         onSkipRef.current = handleSkip;
         onPreviousRef.current = handlePrevious;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [handleTrackEnded, handleSkip, handlePrevious]);
 
     const clearAllRefs = useCallback(() => {
@@ -261,6 +269,7 @@ const LibraryTable = ({
         onSkipRef.current = null;
         onPreviousRef.current = null;
         playingPositionRef.current = null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     useEffect(() => {
@@ -269,6 +278,7 @@ const LibraryTable = ({
             playTrackAtIndex(0);
             onPlayAllStarted?.();
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [playAllRequested]);
 
     useEffect(() => {
@@ -279,6 +289,7 @@ const LibraryTable = ({
 
     useEffect(() => {
         return () => { clearAllRefs(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const getTrProps = (

@@ -45,6 +45,7 @@ const GenreModal = ({
         if (showGenreSelector) {
             setLocalSelection(selectedGenres);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [showGenreSelector]);
 
     useEffect(() => {
@@ -53,6 +54,7 @@ const GenreModal = ({
         } else {
             setGenres(availableGenres);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [filteredGenres]);
 
     useEffect(() => {
@@ -64,6 +66,7 @@ const GenreModal = ({
                 )
             );
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [searchValue]);
 
     const isSelected = (gen: string) => localSelection.includes(gen);

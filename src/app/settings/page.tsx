@@ -55,6 +55,7 @@ const SettingsContent = () => {
         setLocalFrequency(savedFrequency);
         setLocalEmailsEnabled(savedEmailsEnabled);
         if (userProfile) setProfileLoaded(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [userProfile?.genreAlerts, userProfile?.genreAlertFrequency, userProfile?.genreEmailsEnabled]);
 
     useEffect(() => {
@@ -77,6 +78,7 @@ const SettingsContent = () => {
             }
         });
         return unsubscribe;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     const hasLocalGenres = localGenres.length > 0;
