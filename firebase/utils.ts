@@ -22,8 +22,14 @@ export const LoginUser = async (
 ): Promise<UserCredential | null> => {
     try {
         const auth = await getFirebaseAuth();
-        const user = await signInWithEmailAndPassword(auth, email, password);
-        return user;
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const idToken = await userCredential.user.getIdToken();
+        await fetch("/api/auth/session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ idToken }),
+        });
+        return userCredential;
     } catch (error) {
         console.error(error);
         throw error;
@@ -35,6 +41,7 @@ export const LogOut = async (
     redirect: string = "/loginRegister?login=true"
 ) => {
     try {
+        await fetch("/api/auth/session", { method: "DELETE" });
         const auth = await getFirebaseAuth();
         await signOut(auth);
         router.push(redirect);
@@ -50,13 +57,18 @@ export const RegisterUser = async (
 ): Promise<UserCredential | null> => {
     try {
         const auth = await getFirebaseAuth();
-        const user = await createUserWithEmailAndPassword(
+        const userCredential = await createUserWithEmailAndPassword(
             auth,
             email,
             password
         );
-
-        return user;
+        const idToken = await userCredential.user.getIdToken();
+        await fetch("/api/auth/session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ idToken }),
+        });
+        return userCredential;
     } catch (error) {
         console.error(error);
         throw error;
@@ -79,6 +91,7 @@ export const DeleteUser = async () => {
     if (!user) throw new Error("No current user");
 
     await deleteUserProfile({ userId: user.uid });
+    await fetch("/api/auth/session", { method: "DELETE" });
     await user.delete();
     await signOut(auth);
 };

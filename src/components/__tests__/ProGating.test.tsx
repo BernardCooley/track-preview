@@ -8,7 +8,7 @@ import { render } from "../../../test/test-utils";
 import Library from "../Library";
 import MenuDrawer from "../MenuDrawer";
 import Header from "../Header";
-import Settings from "../../app/settings/page";
+import Settings from "../../app/settings/SettingsClient";
 import { mockTrack, mockTrack2 } from "../../../test/mocks/data";
 
 vi.mock("@/hooks/useTrackList", () => ({
