@@ -16,8 +16,6 @@ const AudioPlayer = dynamic(() => import("@/components/AudioPlayer"), { ssr: fal
 import { useRouter, useSearchParams } from "next/navigation";
 import Library from "@/components/Library";
 import MenuDrawer from "@/components/MenuDrawer";
-import { getUserProfile } from "@/bff/bff";
-import { toaster } from "@/components/toaster";
 import { useTrackContext } from "../../../context/TrackContext";
 import { useAuthContext } from "../../../Contexts/AuthContext";
 import AuthGuard from "@/components/AuthGuard";
@@ -35,7 +33,7 @@ function ExploreContent() {
     const { currentlyPlaying, updateCurrentlyPlaying, playingTrack, setPlayingTrack } = useTrackContext();
     const audioElement = useRef<HTMLAudioElement>(null);
     const [currentStep, setCurrentStep] = useState<number>(0);
-    const { updateUser, user, updateUserProfile, userProfile, profileError, setProfileError } = useAuthContext();
+    const { userProfile, profileError } = useAuthContext();
     const reviewStep = searchParams?.get("reviewStep");
     const pageRef = useRef<HTMLDivElement>(null);
     const { open: isMenuOpen, onOpen: onMenuOpenRaw, onClose: onMenuCloseRaw } = useDisclosure();
@@ -70,27 +68,6 @@ function ExploreContent() {
         window.addEventListener("popstate", handlePopState);
         return () => window.removeEventListener("popstate", handlePopState);
     }, [onMenuCloseRaw]);
-
-    useEffect(() => {
-        if (user?.uid) {
-            (async () => {
-                try {
-                    setProfileError(false);
-                    const userProf = await getUserProfile({ userId: user.uid });
-                    updateUserProfile(userProf);
-                } catch {
-                    setProfileError(true);
-                    toaster.create({
-                        title: "Unable to load your profile",
-                        description: "Some features may be unavailable. Please try again later.",
-                        type: "error",
-                        duration: 8000,
-                    });
-                }
-            })();
-        }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [user]);
 
     useEffect(() => {
         const params = new URLSearchParams(searchParams?.toString() || "");
