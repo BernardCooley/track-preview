@@ -13,7 +13,7 @@ import { exportLibrary } from "@/bff/bff";
 import { useAuthContext } from "../../Contexts/AuthContext";
 import { toaster } from "@/components/toaster";
 import { MdDownload, MdStar } from "react-icons/md";
-import { track } from "@amplitude/unified";
+import { track } from "@/lib/analytics";
 
 interface Props {
     requirePro: (featureName: string) => boolean;

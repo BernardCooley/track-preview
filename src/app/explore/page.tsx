@@ -51,21 +51,11 @@ export default async function ExplorePage({ searchParams }: Props) {
             });
         }
 
-        const firstThumbnail = (isNewTracks ? newTracks?.[0] : tracks[0])?.thumbnail;
-
         return (
             <ServerAuthProvider
                 initialUser={{ uid: auth.uid, email: profile.email ?? "" }}
                 initialUserProfile={profile}
             >
-                {firstThumbnail && (
-                    <link
-                        rel="preload"
-                        as="image"
-                        href={`/_next/image?url=${encodeURIComponent(firstThumbnail)}&w=3840&q=75`}
-                        fetchPriority="high"
-                    />
-                )}
                 <Suspense>
                     <ExploreClient
                         initialTracks={isNewTracks ? undefined : tracks}

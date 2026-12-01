@@ -18,7 +18,7 @@ import {
 import { useAuthContext } from "../../Contexts/AuthContext";
 import { toaster } from "@/components/toaster";
 import { MdIosShare, MdAdd, MdStar } from "react-icons/md";
-import { track } from "@amplitude/unified";
+import { track } from "@/lib/analytics";
 
 interface Props {
     requirePro: (featureName: string) => boolean;

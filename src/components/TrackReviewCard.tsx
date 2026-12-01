@@ -18,7 +18,7 @@ import "react-h5-audio-player/lib/styles.css";
 import FullTrackLinks from "./FullTrackLinks";
 import ToggleTracklist from "./ToggleTracklist";
 import TrackCardIcon from "./TrackCardIcon";
-import { track as trackEvent } from "@amplitude/unified";
+import { track as trackEvent } from "@/lib/analytics";
 
 const SWIPE_THRESHOLD = 80;
 
@@ -320,6 +320,7 @@ const TrackReviewCard = ({
                                 alt={`${currentTrack.title} by ${currentTrack.artist}`}
                                 fill
                                 priority
+                                fetchPriority="high"
                                 sizes="100vw"
                                 style={{ objectFit: "cover" }}
                             />
