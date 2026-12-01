@@ -23,7 +23,7 @@ import { useTrackContext } from "../../context/TrackContext";
 import RecordAnimation from "./RecordAnimation";
 import TracklistTable from "./TracklistTable";
 import { useRouter } from "next/navigation";
-import { track } from "@amplitude/unified";
+import { track } from "@/lib/analytics";
 
 interface Props {
     reviewStep: number;

@@ -9,7 +9,7 @@ import { getFirebaseAuth } from "../../../../firebase/firebaseInit";
 import { useAuthContext } from "../../../../Contexts/AuthContext";
 import { getUserProfile, verifyCheckout } from "@/bff/bff";
 import SubscriptionSuccessSkeleton from "@/components/skeletons/SubscriptionSuccessSkeleton";
-import { track } from "@amplitude/unified";
+import { track } from "@/lib/analytics";
 
 export default function SubscriptionSuccessPage() {
     return (

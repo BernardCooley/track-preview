@@ -18,7 +18,7 @@ import "react-h5-audio-player/lib/styles.css";
 import FullTrackLinks from "./FullTrackLinks";
 import ToggleTracklist from "./ToggleTracklist";
 import TrackCardIcon from "./TrackCardIcon";
-import { track as trackEvent } from "@amplitude/unified";
+import { track as trackEvent } from "@/lib/analytics";
 
 const SWIPE_THRESHOLD = 80;
 

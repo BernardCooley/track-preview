@@ -8,7 +8,7 @@ import { getFirebaseAuth } from "../../../firebase/firebaseInit";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useAuthContext } from "../../../Contexts/AuthContext";
 import { createCheckoutSession, getUserProfile } from "@/bff/bff";
-import { track } from "@amplitude/unified";
+import { track } from "@/lib/analytics";
 
 interface Props {
     variant: "free" | "pro";

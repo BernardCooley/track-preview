@@ -8,7 +8,7 @@ import {
     resolvePreviewUrl,
     updateTrackReviewStep,
 } from "@/bff/bff";
-import { track as trackEvent } from "@amplitude/unified";
+import { track as trackEvent } from "@/lib/analytics";
 import { useLocalStorage } from "usehooks-ts";
 import { toaster } from "@/components/toaster";
 import { Track, YearRange } from "../../types";

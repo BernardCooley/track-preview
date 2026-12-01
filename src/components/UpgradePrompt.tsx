@@ -6,7 +6,7 @@ import { useAuthContext } from "../../Contexts/AuthContext";
 import { createCheckoutSession } from "@/bff/bff";
 import { proFeatures } from "@/config/proFeatures";
 import { useProPrice } from "@/hooks/useProPrice";
-import { track } from "@amplitude/unified";
+import { track } from "@/lib/analytics";
 
 interface Props {
     featureName: string | null;
