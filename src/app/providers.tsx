@@ -6,6 +6,7 @@ import { ThemeContextProvider, useThemeContext } from "../../context/ThemeContex
 import AllContexts from "../../Contexts/AllContexts";
 import { system } from "../../ChakraTheme";
 import { toaster } from "@/components/toaster";
+import { EmotionCacheProvider } from "./emotion";
 
 function AppShell({ children }: { children: React.ReactNode }) {
     const { appearance } = useThemeContext();
@@ -43,10 +44,12 @@ function AppShell({ children }: { children: React.ReactNode }) {
 
 export function Providers({ children }: { children: React.ReactNode }) {
     return (
-        <ChakraProvider value={system}>
-            <ThemeContextProvider>
-                <AppShell>{children}</AppShell>
-            </ThemeContextProvider>
-        </ChakraProvider>
+        <EmotionCacheProvider>
+            <ChakraProvider value={system}>
+                <ThemeContextProvider>
+                    <AppShell>{children}</AppShell>
+                </ThemeContextProvider>
+            </ChakraProvider>
+        </EmotionCacheProvider>
     );
 }
