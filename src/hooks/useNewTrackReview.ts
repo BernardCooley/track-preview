@@ -9,19 +9,25 @@ import { Track } from "../../types";
 
 const RELEASE_WINDOW_DAYS = 90;
 
-export const useNewTrackReview = () => {
-    const { user, userProfile } = useAuthContext();
+interface UseNewTrackReviewOpts {
+    initialTracks?: Track[];
+}
 
-    const [tracks, setTracks] = useState<Track[]>([]);
-    const [currentTrack, setCurrentTrack] = useState<Track | null>(null);
+export const useNewTrackReview = (opts?: UseNewTrackReviewOpts) => {
+    const { user, userProfile } = useAuthContext();
+    const initial = opts?.initialTracks;
+
+    const [tracks, setTracks] = useState<Track[]>(initial ?? []);
+    const [currentTrack, setCurrentTrack] = useState<Track | null>(initial?.[0] ?? null);
     const [noTracks, setNoTracks] = useState(false);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(!initial?.length);
     const [resolvedPreviewUrl, setResolvedPreviewUrl] = useState("");
     const [previewLoading, setPreviewLoading] = useState(true);
 
     const previewCache = useRef<Map<string, string>>(new Map());
     const unplayableTracks = useRef<Set<string>>(new Set());
     const prefetchingTracks = useRef<Set<string>>(new Set());
+    const usedInitial = useRef(!!initial?.length);
 
     const fetchPreview = useCallback(async (trackId: string, signal?: AbortSignal): Promise<string | null> => {
         if (previewCache.current.has(trackId)) return previewCache.current.get(trackId)!;
@@ -117,6 +123,11 @@ export const useNewTrackReview = () => {
     }, [currentTrack]);
 
     useEffect(() => {
+        if (usedInitial.current) {
+            usedInitial.current = false;
+            return;
+        }
+
         if (!user?.uid || !userProfile?.genreAlerts?.length) {
             setLoading(false);
             setNoTracks(true);

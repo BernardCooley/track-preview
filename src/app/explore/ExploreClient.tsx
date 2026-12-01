@@ -25,11 +25,18 @@ import { useSubscription } from "@/hooks/useSubscription";
 import UpgradePrompt from "@/components/UpgradePrompt";
 import NewTracksTab from "@/components/NewTracksTab";
 import ExploreSkeleton from "@/components/skeletons/ExploreSkeleton";
+import { Track } from "../../../types";
 
-export default function ExploreClient() {
+interface ExploreClientProps {
+    initialTracks?: Track[];
+    initialReviewStep?: number;
+    initialNewTracks?: Track[];
+}
+
+export default function ExploreClient({ initialTracks, initialReviewStep, initialNewTracks }: ExploreClientProps) {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const { currentlyPlaying, updateCurrentlyPlaying, playingTrack, setPlayingTrack } = useTrackContext();
+    const { currentlyPlaying, updateCurrentlyPlaying, playingTrack, setPlayingTrack, updateReviewTracks, reviewTracks } = useTrackContext();
     const audioElement = useRef<HTMLAudioElement>(null);
     const [currentStep, setCurrentStep] = useState<number>(0);
     const { userProfile, profileError } = useAuthContext();
@@ -40,6 +47,15 @@ export default function ExploreClient() {
     const { isPro, subscriptionsEnabled, requirePro, upgradeFeature, dismissUpgrade } = useSubscription();
     const showSkeleton = useDelayedLoading(!userProfile);
     const effectiveCuratedMode = userProfile?.curatedMode && isPro;
+    const seeded = useRef(false);
+    const step = initialReviewStep ?? 1;
+
+    useEffect(() => {
+        if (!seeded.current && initialTracks && initialTracks.length > 0 && reviewTracks[step]?.tracks.length === 0) {
+            seeded.current = true;
+            updateReviewTracks(step, initialTracks, 0);
+        }
+    }, [initialTracks, step, updateReviewTracks, reviewTracks]);
 
     const onMenuOpen = useCallback(() => {
         onMenuOpenRaw();
@@ -306,7 +322,7 @@ export default function ExploreClient() {
                         <TrackReview reviewStep={Number(reviewStep)} />
                     )}
                 {reviewStep && Number(reviewStep) === 4 && <Library />}
-                {reviewStep && Number(reviewStep) === 5 && <NewTracksTab />}
+                {reviewStep && Number(reviewStep) === 5 && <NewTracksTab initialTracks={initialNewTracks} />}
             </Box>
             </Box>
 

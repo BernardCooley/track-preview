@@ -179,7 +179,7 @@ export const useTrackReview = (reviewStep: number) => {
                 endYear: Number(userProfile?.yearTo || getCurrentYear()),
                 userId: user.uid,
                 reviewStep,
-                limit: reviewStep === 1 ? 100 : null,
+                limit: reviewStep === 1 ? 40 : null,
             });
         }
 

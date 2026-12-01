@@ -16,8 +16,13 @@ const RecordAnimation = dynamic(() => import("@/components/RecordAnimation"), { 
 import { useNewTrackReview } from "@/hooks/useNewTrackReview";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { useRouter } from "next/navigation";
+import { Track } from "../../types";
 
-export default function NewTracksTab() {
+interface NewTracksTabProps {
+    initialTracks?: Track[];
+}
+
+export default function NewTracksTab({ initialTracks }: NewTracksTabProps) {
     const router = useRouter();
 
     const {
@@ -30,7 +35,7 @@ export default function NewTracksTab() {
         resolvedPreviewUrl,
         likeOrDislike,
         userProfile,
-    } = useNewTrackReview();
+    } = useNewTrackReview({ initialTracks });
 
     const showTrackSkeleton = useDelayedLoading(loading || previewLoading);
     const [animate, setAnimate] = useState<"like" | "dislike" | null>(null);
