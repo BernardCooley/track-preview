@@ -5,9 +5,7 @@ import "../../../test/mocks/firebase";
 import "../../../test/mocks/navigation";
 import { render } from "../../../test/test-utils";
 import ServerAuthProvider from "../ServerAuthProvider";
-
-const mockUpdateUser = vi.fn();
-const mockUpdateUserProfile = vi.fn();
+import { useAuthContext } from "../../../Contexts/AuthContext";
 
 const initialUser = { uid: "user-1", email: "test@test.com" };
 const initialProfile = {
@@ -37,6 +35,16 @@ const initialProfile = {
     upgradePromptDismissedAt: null,
 };
 
+function ContextReader() {
+    const { user, userProfile } = useAuthContext();
+    return (
+        <>
+            <span data-testid="uid">{user?.uid ?? "none"}</span>
+            <span data-testid="email">{userProfile?.email ?? "none"}</span>
+        </>
+    );
+}
+
 describe("ServerAuthProvider", () => {
     it("renders children", () => {
         render(
@@ -48,20 +56,14 @@ describe("ServerAuthProvider", () => {
         expect(screen.getByTestId("child")).toHaveTextContent("Hello");
     });
 
-    it("populates auth context with initial values", () => {
+    it("provides userProfile immediately and defers user until client auth", () => {
         render(
             <ServerAuthProvider initialUser={initialUser} initialUserProfile={initialProfile as any}>
-                <div>Test</div>
-            </ServerAuthProvider>,
-            {
-                authContext: {
-                    updateUser: mockUpdateUser,
-                    updateUserProfile: mockUpdateUserProfile,
-                },
-            }
+                <ContextReader />
+            </ServerAuthProvider>
         );
 
-        expect(mockUpdateUser).toHaveBeenCalledWith(initialUser);
-        expect(mockUpdateUserProfile).toHaveBeenCalledWith(initialProfile);
+        expect(screen.getByTestId("email")).toHaveTextContent("test@test.com");
+        expect(screen.getByTestId("uid")).toHaveTextContent("none");
     });
 });

@@ -24,7 +24,8 @@ export async function getServerAuth(): Promise<{ uid: string } | null> {
         if (!cookie?.value) return null;
         const decoded = await adminAuth.verifySessionCookie(cookie.value, true);
         return { uid: decoded.uid };
-    } catch {
+    } catch (error) {
+        console.error("[getServerAuth] verification failed:", error);
         return null;
     }
 }

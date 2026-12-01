@@ -7,7 +7,10 @@ import ExploreClient from "./ExploreClient";
 
 export default async function ExplorePage() {
     const auth = await getServerAuth();
+    console.log("[ExplorePage] auth:", auth ? `uid=${auth.uid}` : "null");
     const profile = auth ? await getServerUserProfile(auth.uid) : null;
+    console.log("[ExplorePage] profile:", profile ? `id=${profile.id}` : "null");
+    console.log("[ExplorePage] path:", auth && profile ? "SSR" : "AuthGuard fallback");
 
     if (auth && profile) {
         return (
