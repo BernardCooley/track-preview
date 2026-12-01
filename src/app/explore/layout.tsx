@@ -8,6 +8,9 @@ export const metadata: Metadata = {
         index: false,
         follow: false,
     },
+    alternates: {
+        canonical: null,
+    },
 };
 
 export default function ExploreLayout({
