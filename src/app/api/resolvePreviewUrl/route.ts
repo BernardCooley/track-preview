@@ -10,6 +10,48 @@ function toProxyUrl(url: string): string {
     return `/api/proxyAudio?url=${encodeURIComponent(url)}`;
 }
 
+interface SearchResult {
+    url: string;
+    deezerTrackId?: string;
+}
+
+async function searchDeezer(artist: string, title: string): Promise<SearchResult> {
+    const result = await deezer.search.track(`${artist} ${title}`);
+    if (result?.data?.[0]?.preview) {
+        return { url: result.data[0].preview, deezerTrackId: String(result.data[0].id) };
+    }
+    return { url: "" };
+}
+
+async function searchItunes(artist: string, title: string): Promise<SearchResult> {
+    const itunesAPI = require("node-itunes-search");
+    const { ItunesSearchOptions, ItunesMedia } = require("node-itunes-search");
+    const searchOptions = new ItunesSearchOptions({
+        term: `${artist} ${title}`,
+        media: ItunesMedia.Music,
+        limit: 1,
+    });
+    const response = await itunesAPI.searchItunes(searchOptions);
+    if (response?.resultCount > 0) {
+        return { url: response.results[0].previewUrl || "" };
+    }
+    return { url: "" };
+}
+
+async function searchBoth(artist: string, title: string): Promise<SearchResult> {
+    const results = await Promise.allSettled([
+        searchDeezer(artist, title),
+        searchItunes(artist, title),
+    ]);
+
+    for (const result of results) {
+        if (result.status === "fulfilled" && result.value.url) {
+            return result.value;
+        }
+    }
+    return { url: "" };
+}
+
 export async function POST(req: Request) {
     const { trackId } = await req.json();
 
@@ -44,30 +86,10 @@ export async function POST(req: Request) {
 
         if (!freshUrl) {
             try {
-                const searchResult = await deezer.search.track(
-                    `${track.artist} ${track.title}`
-                );
-                if (searchResult?.data?.[0]?.preview) {
-                    freshUrl = searchResult.data[0].preview;
-                    discoveredDeezerTrackId = String(searchResult.data[0].id);
-                }
-            } catch {
-                // fall through to iTunes
-            }
-        }
-
-        if (!freshUrl) {
-            try {
-                const itunesAPI = require("node-itunes-search");
-                const { ItunesSearchOptions, ItunesMedia } = require("node-itunes-search");
-                const searchOptions = new ItunesSearchOptions({
-                    term: `${track.artist} ${track.title}`,
-                    media: ItunesMedia.Music,
-                    limit: 1,
-                });
-                const iTunesResponse = await itunesAPI.searchItunes(searchOptions);
-                if (iTunesResponse?.resultCount > 0) {
-                    freshUrl = iTunesResponse.results[0].previewUrl || "";
+                const result = await searchBoth(track.artist, track.title);
+                freshUrl = result.url;
+                if (result.deezerTrackId) {
+                    discoveredDeezerTrackId = result.deezerTrackId;
                 }
             } catch {
                 // no fallback available

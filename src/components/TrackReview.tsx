@@ -57,7 +57,6 @@ const TrackReview = memo(
             onGenreApply,
             onYearConfirm,
             resolvedPreviewUrl,
-            previewLoading,
             profileError,
         } = useTrackReview(reviewStep);
 
@@ -94,7 +93,7 @@ const TrackReview = memo(
         const [animate, setAnimate] = useState<"like" | "dislike" | null>(null);
         const [animationTargetStep, setAnimationTargetStep] = useState<number | null>(null);
         const [playOnLoad, setPlayOnLoad] = useState(false);
-        const showTrackSkeleton = useDelayedLoading(loading || previewLoading);
+        const showTrackSkeleton = useDelayedLoading(loading);
 
         useEffect(() => {
             if (currentTrack) {
@@ -296,16 +295,16 @@ const TrackReview = memo(
                     onCancel={() => setShowYearSelector(false)}
                 />
 
-                {(previewLoading || loading) && !animate && currentTrack && showTrackSkeleton && (
+                {loading && !animate && currentTrack && showTrackSkeleton && (
                     <TrackCardSkeleton />
                 )}
 
                 <Flex
                     direction="column"
                     flex={1}
-                    display={(!previewLoading && !loading) && !animate ? "flex" : "none"}
+                    display={!loading && !animate ? "flex" : "none"}
                 >
-                    {currentTrack && !previewLoading && !loading && (
+                    {currentTrack && !loading && (
                         <TrackReviewCard
                             swipeMode={userProfile?.swipeMode ?? true}
                             curatedMode={userProfile?.curatedMode ?? false}

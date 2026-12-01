@@ -10,15 +10,10 @@ import {
     Text,
     VStack,
 } from "@chakra-ui/react";
-import { onAuthStateChanged } from "firebase/auth";
-import { getFirebaseAuth } from "../../../firebase/firebaseInit";
-import { getUserProfile } from "@/bff/bff";
-import { useAuthContext } from "../../../Contexts/AuthContext";
 import AuthGuard from "@/components/AuthGuard";
 import BackHeader from "@/components/BackHeader";
 import TrackReviewCard from "@/components/TrackReviewCard";
 import TrackCardSkeleton from "@/components/skeletons/TrackCardSkeleton";
-import NewTracksSkeleton from "@/components/skeletons/NewTracksSkeleton";
 import dynamic from "next/dynamic";
 const RecordAnimation = dynamic(() => import("@/components/RecordAnimation"), { ssr: false });
 import { useNewTrackReview } from "@/hooks/useNewTrackReview";
@@ -26,10 +21,6 @@ import { useRouter } from "next/navigation";
 
 function NewTracksContent() {
     const router = useRouter();
-    const { user, updateUser, updateUserProfile } = useAuthContext();
-    const [profileLoaded, setProfileLoaded] = useState(false);
-    const showPageSkeleton = useDelayedLoading(!profileLoaded);
-
     const {
         tracks,
         currentTrack,
@@ -51,23 +42,6 @@ function NewTracksContent() {
     const [playOnLoad, setPlayOnLoad] = useState(false);
     const animationDuration = 0.9;
 
-    useEffect(() => {
-        let unsubscribe: (() => void) | undefined;
-        getFirebaseAuth().then((auth) => {
-            unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-                if (firebaseUser?.uid) {
-                    updateUser({ email: firebaseUser.email || "", uid: firebaseUser.uid });
-                    const profile = await getUserProfile({ userId: firebaseUser.uid });
-                    if (profile) {
-                        updateUserProfile(profile);
-                    }
-                    setProfileLoaded(true);
-                }
-            });
-        });
-        return () => unsubscribe?.();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
 
     useEffect(() => {
         if (animate) {
@@ -78,9 +52,6 @@ function NewTracksContent() {
         }
     }, [animate]);
 
-    if (!profileLoaded) {
-        return showPageSkeleton ? <NewTracksSkeleton /> : null;
-    }
 
     const genreCount = userProfile?.genreAlerts?.length || 0;
 

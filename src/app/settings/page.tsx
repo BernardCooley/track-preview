@@ -11,8 +11,6 @@ import { genres } from "../../../data/genres";
 import { Box, Button, Dialog, Flex, Heading, Switch, Text } from "@chakra-ui/react";
 import React, { useEffect, useState } from "react";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
-import { onAuthStateChanged } from "firebase/auth";
-import { getFirebaseAuth } from "../../../firebase/firebaseInit";
 import { MdStar, MdTune, MdEmail, MdLightMode, MdDarkMode } from "react-icons/md";
 const LibraryExportButton = dynamic(() => import("@/components/LibraryExportButton"), { ssr: false });
 import SettingsSkeleton from "@/components/skeletons/SettingsSkeleton";
@@ -56,30 +54,14 @@ const SettingsContent = () => {
     }, [userProfile?.genreAlerts, userProfile?.genreAlertFrequency, userProfile?.genreEmailsEnabled]);
 
     useEffect(() => {
-        let unsubscribe: (() => void) | undefined;
-        getFirebaseAuth().then((auth) => {
-            unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-                if (firebaseUser?.uid && firebaseUser.email) {
-                    updateUser({ email: firebaseUser.email, uid: firebaseUser.uid });
-                    const profile = await getUserProfile({ userId: firebaseUser.uid });
-                    if (profile) {
-                        updateUserProfile(profile);
-                        const needsEmailSync = profile.email !== firebaseUser.email;
-
-                        if (needsEmailSync) {
-                            const updated = await mutateUserProfile({
-                                userId: firebaseUser.uid,
-                                email: firebaseUser.email,
-                            });
-                            updateUserProfile(updated);
-                        }
-                    }
-                }
-            });
-        });
-        return () => unsubscribe?.();
+        if (!user?.uid || !user.email || !userProfile?.email) return;
+        if (userProfile.email !== user.email) {
+            mutateUserProfile({ userId: user.uid, email: user.email }).then(
+                (updated) => updateUserProfile(updated)
+            );
+        }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [user?.uid]);
 
     const hasLocalGenres = localGenres.length > 0;
 

@@ -25,10 +25,7 @@ import { sendVerificationEmail, spotifyDisconnect, getUserProfile, createPortalS
 import { useRouter } from "next/navigation";
 import BackHeader from "@/components/BackHeader";
 import { MdEdit, MdVisibility, MdVisibilityOff } from "react-icons/md";
-import {
-    onAuthStateChanged,
-    User as UserAccount,
-} from "firebase/auth";
+import { User as UserAccount } from "firebase/auth";
 import { getFirebaseAuth } from "../../../firebase/firebaseInit";
 import { User } from "../../../types";
 import { TextInput } from "@/components/TextInput";
@@ -82,23 +79,20 @@ const Settings = () => {
         []
     );
 
-    const isUserLoggedIn = useCallback(async () => {
-        const auth = await getFirebaseAuth();
-        onAuthStateChanged(auth, async (user) => {
-            if (user) {
-                await user.reload();
+    useEffect(() => {
+        (async () => {
+            const auth = await getFirebaseAuth();
+            const current = auth.currentUser;
+            if (current) {
+                await current.reload();
                 const refreshed = auth.currentUser;
                 if (refreshed && refreshed.email && refreshed.uid) {
                     setUserAccount(refreshed);
                     setUser({ email: refreshed.email, uid: refreshed.uid });
                 }
             }
-        });
+        })();
     }, []);
-
-    useEffect(() => {
-        isUserLoggedIn();
-    }, [isUserLoggedIn]);
 
     useEffect(() => {
         if (!user?.uid) return;

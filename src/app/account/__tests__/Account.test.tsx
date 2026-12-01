@@ -6,7 +6,6 @@ import { render } from "../../../../test/test-utils";
 import Settings from "../page";
 import { DeleteUser, LogOut, UpdateUserEmail, UpdateUserPassword } from "../../../../firebase/utils";
 import { sendVerificationEmail, createPortalSession, createCheckoutSession } from "@/bff/bff";
-import { onAuthStateChanged, getAuth } from "firebase/auth";
 import { mockRouter } from "../../../../test/mocks/navigation";
 import type { User as FirebaseUser } from "firebase/auth";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -101,22 +100,11 @@ const mockLogOut = vi.mocked(LogOut);
 const mockUpdateUserEmail = vi.mocked(UpdateUserEmail);
 const mockUpdateUserPassword = vi.mocked(UpdateUserPassword);
 const mockSendVerificationEmail = vi.mocked(sendVerificationEmail);
-const mockGetAuth = vi.mocked(getAuth);
 
 describe("Account Settings", () => {
     beforeEach(() => {
         vi.clearAllMocks();
         mockUseSubscription.mockReturnValue(defaultSubscription);
-        vi.mocked(onAuthStateChanged).mockImplementation((_auth: unknown, callback: any) => {
-            callback({
-                uid: "test-123",
-                email: "user@example.com",
-                emailVerified: true,
-                isAnonymous: false,
-                reload: vi.fn(() => Promise.resolve()),
-            });
-            return vi.fn();
-        });
     });
 
     it("renders account settings heading", async () => {

@@ -14,16 +14,11 @@ import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import dynamic from "next/dynamic";
 const AudioPlayer = dynamic(() => import("@/components/AudioPlayer"), { ssr: false });
 import { useRouter, useSearchParams } from "next/navigation";
-import { onAuthStateChanged } from "firebase/auth";
 import Library from "@/components/Library";
 import MenuDrawer from "@/components/MenuDrawer";
-import { getUserProfile } from "@/bff/bff";
-import { toaster } from "@/components/toaster";
 import { useTrackContext } from "../../../context/TrackContext";
 import { useAuthContext } from "../../../Contexts/AuthContext";
-import { GetCurrentUser } from "../../../firebase/utils";
 import AuthGuard from "@/components/AuthGuard";
-import { getFirebaseAuth } from "../../../firebase/firebaseInit";
 import ExploreSkeleton from "@/components/skeletons/ExploreSkeleton";
 import TrackReview from "@/components/TrackReview";
 import { MdLooksOne, MdLooksTwo, MdLooks3, MdLibraryMusic, MdFiberNew, MdMenuOpen, MdStar } from "react-icons/md";
@@ -38,7 +33,7 @@ function ExploreContent() {
     const { currentlyPlaying, updateCurrentlyPlaying, playingTrack, setPlayingTrack } = useTrackContext();
     const audioElement = useRef<HTMLAudioElement>(null);
     const [currentStep, setCurrentStep] = useState<number>(0);
-    const { updateUser, user, updateUserProfile, userProfile, profileError, setProfileError } = useAuthContext();
+    const { userProfile, profileError } = useAuthContext();
     const reviewStep = searchParams?.get("reviewStep");
     const pageRef = useRef<HTMLDivElement>(null);
     const { open: isMenuOpen, onOpen: onMenuOpenRaw, onClose: onMenuCloseRaw } = useDisclosure();
@@ -75,53 +70,13 @@ function ExploreContent() {
     }, [onMenuCloseRaw]);
 
     useEffect(() => {
-        if (user?.uid) {
-            (async () => {
-                try {
-                    setProfileError(false);
-                    const userProf = await getUserProfile({ userId: user.uid });
-                    updateUserProfile(userProf);
-                } catch {
-                    setProfileError(true);
-                    toaster.create({
-                        title: "Unable to load your profile",
-                        description: "Some features may be unavailable. Please try again later.",
-                        type: "error",
-                        duration: 8000,
-                    });
-                }
-            })();
+        const params = new URLSearchParams(searchParams?.toString() || "");
+        if (!params.has("reviewStep")) {
+            params.set("reviewStep", "1");
+            router.push(`/explore/?${params.toString()}`);
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [user]);
-
-    useEffect(() => {
-        let unsubscribe: (() => void) | undefined;
-
-        (async () => {
-            const user = await GetCurrentUser();
-            if (user?.uid) {
-                updateUser({ email: user.email || "", uid: user.uid });
-            }
-        })();
-
-        getFirebaseAuth().then((auth) => {
-            unsubscribe = onAuthStateChanged(auth, async (user) => {
-                if (user && user.uid && user.emailVerified) {
-                    updateUser({ email: user.email || "", uid: user.uid });
-                    const params = new URLSearchParams(searchParams?.toString() || "");
-                    if (!params.has("reviewStep")) params.set("reviewStep", "1");
-                    return router.push(`/explore/?${params.toString()}`);
-                } else if (user && user.uid && user.email && !user.emailVerified) {
-                    return router.push("/loginRegister?login=true&verifyEmail=true");
-                } else {
-                    return router.push("/");
-                }
-            });
-        });
-        return () => unsubscribe?.();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [router]);
+    }, []);
 
     useEffect(() => {
         audioElement.current?.pause();

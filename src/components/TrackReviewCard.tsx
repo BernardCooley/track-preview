@@ -10,6 +10,7 @@ import {
     Spinner,
     Text,
 } from "@chakra-ui/react";
+import Image from "next/image";
 import { Track } from "../../types";
 import { MdThumbDown, MdThumbUp, MdSwipe, MdSkipNext, MdSkipPrevious } from "react-icons/md";
 import AudioPlayer, { RHAP_UI } from "react-h5-audio-player";
@@ -297,17 +298,8 @@ const TrackReviewCard = ({
                             display="flex"
                             flexDirection="column"
                             justifyContent="space-between"
-                            bgImage={`url(${currentTrack.thumbnail})`}
-                            bgSize="cover"
-                            backgroundPosition="center"
                             position="relative"
                             overflow="hidden"
-                            _before={{
-                                content: '""',
-                                position: "absolute",
-                                inset: 0,
-                                bg: "linear-gradient(to bottom, color-mix(in srgb, var(--chakra-colors-brand-bg) 30%, transparent) 0%, color-mix(in srgb, var(--chakra-colors-brand-bg) 85%, transparent) 60%, color-mix(in srgb, var(--chakra-colors-brand-bg) 95%, transparent) 100%)",
-                            }}
                             {...(swipeMode ? {
                                 onTouchStart: (e: React.TouchEvent) => onDragStart(e.touches[0].clientX, e.touches[0].clientY),
                                 onTouchMove: (e: React.TouchEvent) => onDragMove(e.touches[0].clientX, e.touches[0].clientY),
@@ -323,6 +315,19 @@ const TrackReviewCard = ({
                                 transition: isDragging || skipTransition ? "none" : "transform 0.3s ease",
                             } : undefined}
                         >
+                            <Image
+                                src={currentTrack.thumbnail}
+                                alt={`${currentTrack.title} by ${currentTrack.artist}`}
+                                fill
+                                priority
+                                sizes="100vw"
+                                style={{ objectFit: "cover" }}
+                            />
+                            <Box
+                                position="absolute"
+                                inset={0}
+                                bg="linear-gradient(to bottom, color-mix(in srgb, var(--chakra-colors-brand-bg) 30%, transparent) 0%, color-mix(in srgb, var(--chakra-colors-brand-bg) 85%, transparent) 60%, color-mix(in srgb, var(--chakra-colors-brand-bg) 95%, transparent) 100%)"
+                            />
 
                             {!noTracks &&
                                 !loading &&

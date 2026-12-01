@@ -24,33 +24,40 @@ export async function POST(req: Request) {
     const limitCondition = limit ? Prisma.sql`LIMIT ${Number(limit)}` : Prisma.empty;
 
     const q1 = Prisma.sql`
-        SELECT * FROM "Track"
-        WHERE "releaseYear" BETWEEN ${startYearCondition} AND ${endYearCondition}
-        ${genreCondition}
-        AND id NOT IN (
-            SELECT "trackId" FROM "Review"
+        WITH user_top_genres AS (
+            SELECT t."genre"
+            FROM "Review" r
+            INNER JOIN "Track" t ON t.id = r."trackId"
+            WHERE r."userId" = ${userId} AND r."currentReviewStep" = 4
+            GROUP BY t."genre"
+            ORDER BY COUNT(*) DESC
+            LIMIT 3
+        ),
+        recyclable_ids AS (
+            SELECT r."trackId" AS id
+            FROM "Review" r
+            INNER JOIN "Track" t ON t.id = r."trackId"
+            WHERE r."userId" = ${userId}
+            AND r."currentReviewStep" = 0
+            AND r."updatedAt" < NOW() - INTERVAL '2 years'
+            AND t."genre" IN (SELECT genre FROM user_top_genres)
+        ),
+        excluded_ids AS (
+            SELECT "trackId" AS id FROM "Review"
             WHERE "userId" = ${userId}
-            AND NOT (
-                "currentReviewStep" = 0
-                AND "updatedAt" < NOW() - INTERVAL '2 years'
-                AND "trackId" IN (
-                    SELECT t.id FROM "Track" t
-                    INNER JOIN "Review" r2 ON r2."trackId" = t.id
-                    WHERE r2."userId" = ${userId} AND r2."currentReviewStep" = 4
-                    AND t."genre" IN (
-                        SELECT t2."genre"
-                        FROM "Review" r3
-                        INNER JOIN "Track" t2 ON t2.id = r3."trackId"
-                        WHERE r3."userId" = ${userId} AND r3."currentReviewStep" = 4
-                        GROUP BY t2."genre"
-                        ORDER BY COUNT(*) DESC
-                        LIMIT 3
-                    )
-                )
-            )
+            EXCEPT
+            SELECT id FROM recyclable_ids
+        ),
+        sampled_ids AS (
+            SELECT id FROM "Track"
+            WHERE "releaseYear" BETWEEN ${startYearCondition} AND ${endYearCondition}
+            ${genreCondition}
+            AND id NOT IN (SELECT id FROM excluded_ids)
+            ORDER BY RANDOM()
+            ${limitCondition}
         )
-        ORDER BY RANDOM() ASC
-        ${limitCondition}
+        SELECT t.* FROM "Track" t
+        INNER JOIN sampled_ids s ON s.id = t.id
     `;
 
     const q2 = Prisma.sql`
