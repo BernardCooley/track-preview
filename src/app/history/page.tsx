@@ -15,8 +15,6 @@ import {
 } from "@chakra-ui/react";
 import { MdSearch, MdClose, MdLibraryAdd, MdCheckCircle } from "react-icons/md";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { onAuthStateChanged } from "firebase/auth";
-import { getFirebaseAuth } from "../../../firebase/firebaseInit";
 import AuthGuard from "@/components/AuthGuard";
 import BackHeader from "@/components/BackHeader";
 import HistorySkeleton from "@/components/skeletons/HistorySkeleton";
@@ -26,7 +24,7 @@ const AudioPlayer = dynamic(() => import("@/components/AudioPlayer"), { ssr: fal
 import { useAuthContext } from "../../../Contexts/AuthContext";
 import { useTrackContext } from "../../../context/TrackContext";
 import { useSubscription } from "@/hooks/useSubscription";
-import { fetchDiscoveryHistory, getUserProfile, resolvePreviewUrl, sendToLibrary } from "@/bff/bff";
+import { fetchDiscoveryHistory, resolvePreviewUrl, sendToLibrary } from "@/bff/bff";
 import { DiscoveryHistoryTrack } from "../../../types";
 
 function getStatusLabel(step: number): { text: string; color: string } {
@@ -52,7 +50,7 @@ function formatDate(dateStr: string): string {
 }
 
 function HistoryContent() {
-    const { user, updateUser, userProfile, updateUserProfile } = useAuthContext();
+    const { user } = useAuthContext();
     const {
         currentlyPlaying,
         updateCurrentlyPlaying,
@@ -104,22 +102,6 @@ function HistoryContent() {
         }
     }, [user?.uid]);
 
-    useEffect(() => {
-        let unsubscribe: (() => void) | undefined;
-        getFirebaseAuth().then((auth) => {
-            unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
-                if (fbUser?.uid) {
-                    updateUser({ email: fbUser.email || "", uid: fbUser.uid });
-                    if (!userProfile) {
-                        const profile = await getUserProfile({ userId: fbUser.uid });
-                        if (profile) updateUserProfile(profile);
-                    }
-                }
-            });
-        });
-        return () => unsubscribe?.();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
 
     const handleSearchChange = useCallback((value: string) => {
         setSearch(value);

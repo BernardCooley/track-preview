@@ -4,28 +4,40 @@ import { useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { getFirebaseAuth } from "../../firebase/firebaseInit";
 import { useRouter } from "next/navigation";
+import { useAuthContext } from "../../Contexts/AuthContext";
+import { getUserProfile } from "@/bff/bff";
 import AuthGuardSkeleton from "./skeletons/AuthGuardSkeleton";
 
 const AuthGuard = ({ children }: { children: React.ReactNode }) => {
     const router = useRouter();
-    const [checked, setChecked] = useState(false);
-    const [authenticated, setAuthenticated] = useState(false);
+    const { updateUser, updateUserProfile, setProfileError } = useAuthContext();
+    const [ready, setReady] = useState(false);
+
     useEffect(() => {
         let unsubscribe: (() => void) | undefined;
         getFirebaseAuth().then((auth) => {
-            unsubscribe = onAuthStateChanged(auth, (user) => {
-                if (user && user.uid) {
-                    setAuthenticated(true);
+            unsubscribe = onAuthStateChanged(auth, async (user) => {
+                if (user && user.uid && user.emailVerified) {
+                    updateUser({ email: user.email || "", uid: user.uid });
+                    try {
+                        const profile = await getUserProfile({ userId: user.uid });
+                        updateUserProfile(profile);
+                    } catch {
+                        setProfileError(true);
+                    }
+                    setReady(true);
+                } else if (user && user.uid && !user.emailVerified) {
+                    router.replace("/loginRegister?login=true&verifyEmail=true");
                 } else {
                     router.replace("/");
                 }
-                setChecked(true);
             });
         });
         return () => unsubscribe?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [router]);
 
-    if (!checked || !authenticated) {
+    if (!ready) {
         return <AuthGuardSkeleton />;
     }
 
