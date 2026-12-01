@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 import "../../../../test/mocks/firebase";
 import { mockRouter, mockSearchParams } from "../../../../test/mocks/navigation";
 import { render } from "../../../../test/test-utils";
-import Explore from "../page";
+import Explore from "../ExploreClient";
 
 vi.mock("@/hooks/useSubscription", () => ({
     useSubscription: vi.fn(),
@@ -24,10 +24,6 @@ vi.mock("@/bff/bff", () => ({
     createCheckoutSession: vi.fn(),
     fetchNewTracks: vi.fn().mockResolvedValue([]),
     getProPrice: vi.fn().mockResolvedValue(null),
-}));
-
-vi.mock("@/components/AuthGuard", () => ({
-    default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
 
 vi.mock("@/components/TrackReview", () => ({

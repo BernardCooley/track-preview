@@ -179,7 +179,7 @@ export const useTrackReview = (reviewStep: number) => {
                 endYear: Number(userProfile?.yearTo || getCurrentYear()),
                 userId: user.uid,
                 reviewStep,
-                limit: reviewStep === 1 ? 100 : null,
+                limit: reviewStep === 1 ? 40 : null,
             });
         }
 
@@ -244,6 +244,7 @@ export const useTrackReview = (reviewStep: number) => {
 
     useEffect(() => {
         if (
+            user?.uid &&
             userProfile?.genres &&
             userProfile?.yearFrom &&
             userProfile?.yearTo
@@ -256,7 +257,7 @@ export const useTrackReview = (reviewStep: number) => {
             );
         }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [reviewStep]);
+    }, [reviewStep, user?.uid]);
 
     useEffect(() => {
         if (hasUserProfileChanged) {

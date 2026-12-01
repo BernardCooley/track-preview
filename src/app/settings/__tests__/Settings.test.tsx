@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 import "../../../../test/mocks/firebase";
 import "../../../../test/mocks/navigation";
 import { render } from "../../../../test/test-utils";
-import Settings from "../page";
+import Settings from "../SettingsClient";
 
 vi.mock("@/hooks/useSubscription", () => ({
     useSubscription: vi.fn(),
@@ -27,10 +27,6 @@ vi.mock("@/bff/bff", () => ({
     createCheckoutSession: vi.fn(),
     fetchLibraryStats: vi.fn().mockResolvedValue({}),
     getProPrice: vi.fn().mockResolvedValue(null),
-}));
-
-vi.mock("@/components/AuthGuard", () => ({
-    default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
 
 vi.mock("../../../../context/ThemeContext", () => ({
