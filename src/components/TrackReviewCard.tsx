@@ -320,6 +320,7 @@ const TrackReviewCard = ({
                                 alt={`${currentTrack.title} by ${currentTrack.artist}`}
                                 fill
                                 priority
+                                fetchPriority="high"
                                 sizes="100vw"
                                 style={{ objectFit: "cover" }}
                             />
