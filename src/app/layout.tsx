@@ -2,6 +2,7 @@ import "./styles/globals.css";
 import type { Metadata, Viewport } from "next";
 import { Allerta_Stencil } from "next/font/google";
 import { SerwistProvider } from "@serwist/turbopack/react";
+import { Suspense } from "react";
 import { Providers } from "./providers";
 import AmplitudeLoader from "./AmplitudeLoader";
 
@@ -78,7 +79,9 @@ export default function RootLayout({
             <body>
                 <SerwistProvider swUrl="/serwist/sw.js">
                     <Providers>
-                        <AmplitudeLoader />
+                        <Suspense fallback={null}>
+                            <AmplitudeLoader />
+                        </Suspense>
                         {children}
                     </Providers>
                 </SerwistProvider>
