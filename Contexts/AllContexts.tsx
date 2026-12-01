@@ -1,5 +1,5 @@
-import React from "react";
-import { AuthContextProvider } from "./AuthContext";
+import React, { useContext } from "react";
+import { AuthContext, AuthContextProvider } from "./AuthContext";
 import { ExperimentProvider } from "@/context/ExperimentContext";
 
 interface Props {
@@ -7,9 +7,17 @@ interface Props {
 }
 
 const AllContexts = ({ children }: Props) => {
+    const existingAuth = useContext(AuthContext);
+
+    const inner = <ExperimentProvider>{children}</ExperimentProvider>;
+
+    if (existingAuth) {
+        return inner;
+    }
+
     return (
         <AuthContextProvider>
-            <ExperimentProvider>{children}</ExperimentProvider>
+            {inner}
         </AuthContextProvider>
     );
 };
